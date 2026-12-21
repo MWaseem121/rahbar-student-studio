@@ -1,0 +1,3126 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Rahbar Student Studio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="artifact-thumbnail" href="thumb.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+    /* ==================== DESIGN TOKENS (MIZAAN ARCHITECTURAL PATTERN) ==================== */
+    :root {
+      --bg: #f4f7fa;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #0f766e;
+      --primary-hover: #0d5f59;
+      --accent: #0284c7;
+      --gold: #f59e0b;
+      --danger: #dc2626;
+      --success: #16a34a;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --font-en: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-ur: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', 'Noto Sans Urdu', serif;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #1f2937;
+      --primary: #14b8a6;
+      --primary-hover: #0d9488;
+      --accent: #38bdf8;
+      --gold: #fbbf24;
+      --danger: #f87171;
+      --success: #4ade80;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-en);
+      line-height: 1.55;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    html[lang="ur"] body {
+      font-family: var(--font-ur);
+      line-height: 2.05;
+    }
+
+    html[lang="ur"] input,
+    html[lang="ur"] select,
+    html[lang="ur"] button {
+      font-family: var(--font-ur), var(--font-en);
+    }
+
+    .num {
+      font-family: var(--font-en) !important;
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      line-height: 1.3;
+    }
+
+    .app-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ==================== TOPBAR ==================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      flex-shrink: 0;
+      overflow: hidden;
+      box-shadow: 0 6px 14px rgba(15, 118, 110, 0.28);
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .semester-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.14rem 0.55rem;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--primary) 13%, transparent);
+      color: var(--primary);
+      border: 1px solid color-mix(in srgb, var(--primary) 26%, transparent);
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      padding: 0.45rem 0.85rem;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--primary);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0f766e 0%, #0284c7 100%);
+      border-color: transparent;
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.93;
+    }
+
+    .btn-gold {
+      background: #f59e0b;
+      border-color: #f59e0b;
+      color: #ffffff;
+    }
+
+    .btn-gold:hover {
+      background: #d97706;
+    }
+
+    .btn-danger {
+      background: transparent;
+      border-color: var(--danger);
+      color: var(--danger);
+      padding: 0.28rem 0.6rem;
+      font-size: 0.78rem;
+    }
+
+    .btn-sm {
+      padding: 0.28rem 0.62rem;
+      font-size: 0.78rem;
+      border-radius: 8px;
+    }
+
+    /* ==================== MAIN 2-COLUMN SHELL (230px SIDEBAR + CONTENT) ==================== */
+    .main-layout {
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.25rem;
+      display: grid;
+      grid-template-columns: 235px 1fr;
+      gap: 1.25rem;
+    }
+
+    @media all {
+      .main-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 0.75rem;
+      height: fit-content;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    @media all {
+      .sidebar {
+        flex-direction: row;
+        overflow-x: auto;
+        padding: 0.5rem;
+      }
+    }
+
+    .nav-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.68rem 0.85rem;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: start;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      background: var(--surface-alt);
+    }
+
+    .nav-btn.active {
+      background: color-mix(in srgb, var(--primary) 14%, transparent);
+      color: var(--primary);
+    }
+
+    .content {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+      min-width: 0;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.15rem;
+      box-shadow: var(--shadow);
+    }
+
+    .card-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 0.3rem;
+      font-weight: 600;
+    }
+
+    .card-value {
+      font-size: 1.55rem;
+      font-weight: 800;
+    }
+
+    .card-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+
+    .teal-text { color: var(--primary); }
+    .sky-text { color: var(--accent); }
+    .gold-text { color: var(--gold); }
+    .success-text { color: var(--success); }
+    .danger-text { color: var(--danger); }
+
+    .section-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin-bottom: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    /* ==================== ACTIVE FOCUS TIMER & SOULFUL AUDIO BANNER ==================== */
+    .focus-banner {
+      background: linear-gradient(135deg, #0b4f4a 0%, #0f766e 52%, #0284c7 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 1.25rem;
+      box-shadow: 0 14px 32px rgba(15, 118, 110, 0.28);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .focus-banner-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .focus-clock-group {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .ring-box {
+      position: relative;
+      width: 84px;
+      height: 84px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ring-box svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .ring-digits {
+      position: absolute;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .focus-task-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .focus-eyebrow {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #fde68a;
+      font-weight: 700;
+    }
+
+    .focus-task-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
+    .preset-strip {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: rgba(0, 0, 0, 0.2);
+      padding: 0.25rem;
+      border-radius: 10px;
+      flex-wrap: wrap;
+    }
+
+    .preset-chip {
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.85);
+      padding: 0.25rem 0.55rem;
+      border-radius: 7px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .preset-chip.active {
+      background: #ffffff;
+      color: #0f766e;
+    }
+
+    .focus-banner-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      padding-top: 0.75rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .focus-btns {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .f-btn {
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      padding: 0.42rem 0.85rem;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .f-btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .f-btn-white {
+      background: #ffffff;
+      color: #0f766e;
+      border-color: #ffffff;
+    }
+
+    .f-btn-gold {
+      background: #f59e0b;
+      color: #ffffff;
+      border-color: #f59e0b;
+    }
+
+    .audio-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(0, 0, 0, 0.22);
+      padding: 0.35rem 0.65rem;
+      border-radius: 12px;
+      flex-wrap: wrap;
+    }
+
+    .audio-select {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 0.28rem 0.5rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .audio-select option {
+      color: #0f172a;
+      background: #ffffff;
+    }
+
+    /* ==================== FORMS & INPUTS ==================== */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 0.7rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .input, .select {
+      width: 100%;
+      padding: 0.55rem 0.72rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+
+    .input:focus, .select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    /* ==================== BADGES & PROGRESS BARS ==================== */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 700;
+    }
+
+    .prio-high { background: rgba(220, 38, 38, 0.12); color: var(--danger); }
+    .prio-medium { background: rgba(245, 158, 11, 0.14); color: #d97706; }
+    .prio-low { background: rgba(15, 118, 110, 0.12); color: var(--primary); }
+
+    .progress-track {
+      width: 100%;
+      height: 9px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 0.42rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #0f766e, #0284c7);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .progress-fill.warn {
+      background: #f59e0b;
+    }
+
+    .progress-fill.done {
+      background: #16a34a;
+    }
+
+    /* ==================== TASK ROWS & TABLE ==================== */
+    .task-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.65rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .task-item:last-child {
+      border-bottom: none;
+    }
+
+    .task-item.completed .task-name {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      padding: 0.65rem 0.7rem;
+      border-bottom: 1px solid var(--border);
+      text-align: start;
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+
+    /* ==================== FATHER'S BUSINESS / FARM 2-DAY TRACKER ==================== */
+    .days-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+      gap: 0.45rem;
+      margin: 0.75rem 0;
+    }
+
+    .day-pill {
+      padding: 0.48rem 0.4rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .day-pill.selected {
+      background: linear-gradient(135deg, #0f766e 0%, #0284c7 100%);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .insight-item {
+      padding: 0.75rem 0.9rem;
+      border-radius: 12px;
+      background: var(--surface-alt);
+      border-inline-start: 4px solid var(--primary);
+      margin-bottom: 0.6rem;
+      font-size: 0.9rem;
+    }
+
+    /* ==================== MODAL & TOAST ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(11, 17, 32, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.25rem;
+      width: 100%;
+      max-width: 440px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .toast-box {
+      position: fixed;
+      bottom: 1.15rem;
+      right: 1.15rem;
+      z-index: 60;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 0.65rem 1rem;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+      display: none;
+    }
+
+    html[dir="rtl"] .toast-box {
+      right: auto;
+      left: 1.15rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  
+.rank-pill{background:var(--surface-alt);border:1px solid var(--border);border-radius:99px;padding:0 .75rem;font-size:.8rem;font-weight:700;white-space:nowrap}
+.salah-row{display:flex;gap:.4rem}
+.pbtn{flex:1;min-height:58px;border-radius:12px;border:1.5px solid var(--border);background:var(--surface-alt);color:var(--text);font:inherit;font-size:.78rem;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:.2s}
+.pbtn.on{background:var(--primary);border-color:var(--primary);color:#fff;transform:translateY(-2px)}
+.tip{margin-top:.75rem;padding:.6rem .8rem;border-radius:12px;background:var(--surface-alt);font-size:.84rem;color:var(--muted)}
+.cf{position:fixed;top:-10px;width:10px;height:14px;z-index:9999;pointer-events:none;border-radius:2px;animation:cff 1.8s ease-in forwards}
+@keyframes cff{to{transform:translateY(105vh) rotate(720deg)}}
+.nav-btn .ni{font-size:1.2rem;line-height:1;display:none}
+@media all{
+  body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  .sidebar{position:fixed;inset-inline:0;bottom:0;z-index:50;border-radius:18px 18px 0 0;border-width:1px 0 0;padding:.35rem .4rem calc(.35rem + env(safe-area-inset-bottom));flex-direction:row;overflow:visible;gap:.2rem}
+  .nav-btn{flex-direction:column;justify-content:center;gap:2px;padding:.4rem .1rem;min-height:56px;text-align:center}
+  .nav-btn .ni{display:block}.nav-btn .nl{font-size:.7rem}
+  .toast,#toast{bottom:calc(86px + env(safe-area-inset-bottom))}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== modern app skin ===== */
+:root{--radius:22px}
+body{background:var(--bg)}
+.topbar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--surface) 85%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.card{border-radius:22px;border:1px solid var(--border);box-shadow:0 10px 28px -10px rgba(15,23,42,.12)}
+.btn{border-radius:14px;min-height:44px}
+.btn-primary{background:linear-gradient(135deg,#0f766e,#0284c7)}
+.input,.select{min-height:46px;border-radius:14px}
+.hero2{background:linear-gradient(135deg,#0b4f4a,#0f766e 55%,#0284c7);color:#fff;border-radius:26px;padding:1.2rem;box-shadow:0 18px 36px -14px rgba(2,132,199,.55);position:relative;overflow:hidden}
+.hero2:after{content:"";position:absolute;inset-inline-end:-50px;bottom:-60px;width:180px;height:180px;border-radius:50%;border:2px dashed rgba(255,255,255,.18)}
+.hero2-top{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.hello{font-size:1.35rem;font-weight:800;line-height:1.5}.hdate{opacity:.85;font-size:.85rem}
+.donut{position:relative;width:84px;height:84px;flex:none}.donut b{position:absolute;inset:0;display:grid;place-items:center;font-size:1.1rem}
+.hsum{margin-top:.6rem;font-weight:600}
+.next{margin-top:.8rem;background:rgba(255,255,255,.15);border-radius:18px;padding:.7rem .8rem;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;position:relative;z-index:1}
+.next .nt{flex:1;min-width:140px}.next small{display:block;opacity:.8;font-size:.72rem;font-weight:700;letter-spacing:.04em}
+.next button{min-height:42px;padding:0 .9rem;border-radius:12px;border:0;font:inherit;font-weight:700;cursor:pointer}
+.nb1{background:#fff;color:#0f766e}.nb2{background:#f59e0b;color:#422006}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin:1rem 0}
+.tile{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:.65rem .3rem;text-align:center;box-shadow:0 6px 16px -8px rgba(15,23,42,.12)}
+.tile .ti{display:block;font-size:1.3rem}.tile b{display:block;font-size:1.15rem}.tile small{font-size:.7rem;color:var(--muted)}
+.dchips{display:flex;gap:.35rem}
+.dchip{flex:1;text-align:center;padding:.45rem 0;border-radius:12px;background:var(--surface-alt);border:1.5px solid var(--border);font-size:.75rem;font-weight:700}
+.dchip.duty{border-color:var(--gold);background:rgba(245,158,11,.14)}.dchip.today{outline:2.5px solid var(--primary)}
+.guide summary{font-weight:800;cursor:pointer;min-height:36px}.guide ol{padding-inline-start:1.3rem;margin-top:.5rem;display:grid;gap:.3rem;font-size:.9rem}
+@media (max-width:420px){.tiles{grid-template-columns:repeat(2,1fr)}.dchip{font-size:.66rem}}
+
+.wkc{display:flex;gap:.5rem;align-items:flex-end;height:140px}
+.wkc div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:.72rem;color:var(--muted);gap:3px}
+.wkc i{display:block;width:100%;max-width:34px;border-radius:8px 8px 3px 3px;background:linear-gradient(#14b8a6,#0284c7);min-height:4px}
+.wkc .td i{background:linear-gradient(#fde68a,#f59e0b)}
+.qm{display:none!important}.open-more .qm{display:block!important}
+.more-btn{background:none;border:0;color:var(--primary);font:inherit;font-weight:700;cursor:pointer;min-height:40px;text-align:start}
+.rem{display:flex;gap:.6rem;align-items:flex-start;padding:.5rem 0;border-bottom:1px solid var(--border);font-size:.9rem}.rem:last-child{border:0}
+.rem span:first-child{font-size:1.2rem}
+.wel{position:fixed;inset:0;z-index:80;background:rgba(2,6,23,.6);display:flex;align-items:center;justify-content:center;padding:1rem}
+.wel .box{background:var(--surface);border-radius:26px;padding:1.4rem;max-width:420px;width:100%;display:grid;gap:.8rem;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);text-align:center}
+.wel h2{font-size:1.4rem}
+@media all{
+  .table-wrap{overflow:visible;border:0}
+  table,tbody{display:block;width:100%}thead{display:none}
+  tbody tr{display:flex;flex-direction:column;gap:.4rem;padding:.9rem;border:1px solid var(--border);border-radius:18px;margin-bottom:.7rem;background:var(--surface)}
+  tbody td{display:block;border:0!important;padding:0!important}
+  tbody td:nth-child(2){order:-1;font-size:1.02rem}
+  tbody td:nth-child(1){order:2;display:flex!important;gap:.5rem;align-items:baseline}
+  tbody td:nth-child(3),tbody td:nth-child(4){display:inline-block;margin-inline-end:.4rem}
+}
+
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+.dueTag{font-size:.74rem;color:var(--muted);font-weight:600}.dueTag.late{color:var(--danger);font-weight:800}
+.pbtn small{font-size:.66rem;opacity:.8;font-weight:600}
+.undo{position:fixed;inset-inline:12px;bottom:calc(84px + env(safe-area-inset-bottom));max-width:420px;margin:0 auto;z-index:70;background:var(--text);color:var(--bg);border-radius:16px;padding:.6rem .9rem;display:flex;align-items:center;gap:.8rem;box-shadow:0 20px 40px -10px rgba(0,0,0,.5)}
+.undo span{flex:1}.undo button{border:0;border-radius:10px;min-height:40px;padding:0 .9rem;font:inherit;font-weight:800;background:var(--gold);color:#422006;cursor:pointer}
+.ptimes{display:grid;grid-template-columns:repeat(5,1fr);gap:.4rem;margin-top:.6rem}.ptimes label{font-size:.7rem;text-align:center;color:var(--muted);font-weight:700}.ptimes input{min-height:44px;padding:0 .2rem;text-align:center;width:100%}
+@media all{
+  .topbar{flex-wrap:nowrap;padding:.5rem .75rem;gap:.5rem}
+  .brand{min-width:0;flex:1;gap:.55rem}.brand-logo{width:36px;height:36px}
+  .brand-sub,.semester-pill{display:none}
+  .brand-title{font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .topbar-actions{flex:none;gap:.35rem;flex-wrap:nowrap}
+  .topbar-actions .btn{min-width:44px;padding:0 .55rem;font-size:.78rem;white-space:nowrap}
+  #tab-tasks .form-grid{grid-template-columns:repeat(3,1fr)!important;gap:.45rem}
+  #tab-tasks #filterSearch{grid-column:1/-1}
+  #tab-tasks .select{font-size:.78rem;padding-inline:.4rem}
+}
+@media all{.toast-box{bottom:calc(84px + env(safe-area-inset-bottom))!important}}
+
+/* one layout everywhere: centered column + bottom bar */
+.main-layout{grid-template-columns:1fr!important}
+.content{max-width:760px;width:100%;margin-inline:auto}
+.sidebar{inset-inline:0!important;margin-inline:auto;max-width:760px;width:100%;border-radius:20px 20px 0 0!important}
+.grid-2,.grid-3{grid-template-columns:1fr!important}
+.app-shell{max-width:none}
+.topbar{padding-inline:max(.75rem,calc((100vw - 760px)/2))!important}
+.tiles{grid-template-columns:repeat(4,1fr)}
+@media (max-width:420px){.tiles{grid-template-columns:repeat(2,1fr)}}
+
+/* ===== desktop: sidebar layout (>=900px); mobile keeps bottom bar ===== */
+@media (min-width:900px){
+  body{padding-bottom:0!important}
+  .app-shell{max-width:1320px;margin-inline:auto}
+  .topbar{padding:.75rem 1.25rem!important;flex-wrap:wrap}
+  .brand-title{font-size:1.15rem}
+  .topbar-actions .btn{min-width:0;padding:0 1rem;font-size:.9rem}
+  .semester-pill{display:inline-block}
+  .main-layout{grid-template-columns:240px 1fr!important;gap:1.25rem;padding:1.25rem}
+  .sidebar{position:sticky!important;top:84px;inset-inline:auto!important;bottom:auto!important;margin:0!important;max-width:none!important;width:auto!important;border-radius:16px!important;border-width:1px!important;padding:.75rem!important;flex-direction:column!important;overflow:visible;height:fit-content;z-index:5}
+  .nav-btn{flex-direction:row!important;justify-content:flex-start!important;gap:.7rem!important;min-height:46px;padding:.6rem .9rem!important;text-align:start}
+  .nav-btn .ni{display:inline!important;font-size:1.15rem}.nav-btn .nl{font-size:.92rem!important}
+  .content{max-width:none!important}
+  .grid-2{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))!important}
+  .grid-3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))!important}
+  .toast-box{bottom:1.5rem!important}.undo{bottom:1.5rem}
+  .mini{bottom:1.5rem}
+  #tab-tasks .form-grid{grid-template-columns:2fr 1fr 1fr 1fr!important}
+  #tab-tasks #filterSearch{grid-column:auto}
+  /* tasks as a clean table again on wide screens */
+  .table-wrap{overflow-x:auto}
+  table{display:table!important;width:100%}thead{display:table-header-group!important}tbody{display:table-row-group!important}
+  tbody tr{display:table-row!important;padding:0!important;border:0!important;border-radius:0!important;margin:0!important;background:transparent!important}
+  tbody td{display:table-cell!important;padding:.7rem .6rem!important;border-bottom:1px solid var(--border)!important;vertical-align:middle}
+  tbody td:nth-child(n){order:0}
+  tbody td:nth-child(1){display:table-cell!important}
+  tbody td:nth-child(3),tbody td:nth-child(4){display:table-cell!important;margin:0}
+  .tiles{max-width:none}
+}
+
+.rd-ring{display:flex;align-items:center;gap:1rem}
+.rd-big{font-size:2.6rem;font-weight:800;text-align:center;letter-spacing:-1px}
+.rd-chips{display:flex;gap:.4rem;flex-wrap:wrap;justify-content:center;margin:.6rem 0}
+.rd-chip{min-height:42px;padding:0 .9rem;border-radius:99px;border:1.5px solid var(--border);background:var(--surface-alt);color:var(--text);font:inherit;font-weight:700;cursor:pointer}
+.rd-chip.on{background:var(--primary);border-color:var(--primary);color:#fff}
+.rd-row{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center}
+.book{border:1px solid var(--border);border-radius:16px;padding:.8rem;margin-bottom:.6rem;background:var(--surface)}
+.book h4{font-size:1rem;line-height:1.5}.book .meta{font-size:.78rem;color:var(--muted)}
+.virtue{background:linear-gradient(135deg,rgba(245,158,11,.14),rgba(15,118,110,.1));border-radius:18px;padding:.9rem}
+.virtue h4{font-size:1.05rem}.virtue p{margin:.3rem 0 .6rem;color:var(--muted);font-size:.9rem}
+.rd-save{background:var(--surface-alt);border:1.5px dashed var(--primary);border-radius:16px;padding:.9rem;display:grid;gap:.6rem;margin-top:.8rem}
+textarea.input{min-height:84px;resize:vertical;width:100%}
+
+.settings-head{margin:1.4rem 0 .6rem;font-size:1.05rem;font-weight:800}
+.ess-grp{font-size:.74rem;font-weight:800;color:var(--muted);letter-spacing:.04em;margin:.7rem 0 .3rem;text-transform:uppercase}
+.er{display:flex;align-items:center;gap:.7rem;padding:.55rem .5rem;border-radius:16px;border:1.5px solid var(--border);background:var(--surface);margin-bottom:.45rem;width:100%;text-align:start;font:inherit;color:inherit;cursor:pointer}
+.er.on{background:rgba(16,185,129,.12);border-color:#10b981}
+.er .eb{width:34px;height:34px;border-radius:11px;border:2px solid var(--border);display:grid;place-items:center;flex:none;font-weight:800;color:transparent}
+.er.on .eb{background:#10b981;border-color:#10b981;color:#fff}
+.er .ei{font-size:1.4rem;flex:none}.er .et{flex:1;min-width:0;font-weight:700;line-height:1.5}.er .es{display:block;font-size:.76rem;color:var(--muted);font-weight:600}
+.er .lock{font-size:.8rem;opacity:.6}
+.sunnah-box{display:grid;gap:.4rem;padding:.2rem .3rem .6rem}
+.eset{display:flex;align-items:center;justify-content:space-between;gap:.6rem;min-height:46px;border-bottom:1px solid var(--border)}
+</style>
+
+  <div class="app-shell">
+    <!-- ==================== TOPBAR ==================== -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <!-- Isometric Open-Book + Compass + Rising Star SVG Logo -->
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="42" height="42">
+            <defs>
+              <linearGradient id="rahbarLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#0f766e" />
+                <stop offset="100%" stop-color="#0284c7" />
+              </linearGradient>
+            </defs>
+            <rect width="64" height="64" rx="18" fill="url(#rahbarLogoGrad)" />
+            <circle cx="32" cy="32" r="22" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-opacity="0.28" stroke-dasharray="3 3" />
+            <path d="M16 42V25C22 23 28 24 32 27C36 24 42 23 48 25V42C42 40 36 41 32 44C28 41 22 40 16 42Z" fill="#ffffff" fill-opacity="0.16" stroke="#ffffff" stroke-width="2.3" stroke-linejoin="round" />
+            <path d="M32 27V44" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M32 11L34.2 16.2L39.8 16.8L35.5 20.4L36.8 25.8L32 22.9L27.2 25.8L28.5 20.4L24.2 16.8L29.8 16.2Z" fill="#f59e0b" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">
+            <span data-i18n="appTitle">Rahbar Student Studio</span>
+            <span class="semester-pill" id="headerSemesterBadge" style="display:none"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="privacyBtn" class="btn" type="button" data-i18n="togglePrivacy">Hide Details</button>
+        <button id="themeBtn" class="btn" type="button" data-i18n="toggleTheme">Dark Mode</button>
+        <button id="langBtn" class="btn btn-primary" type="button">English | اردو</button>
+      </div>
+    </header>
+
+    <!-- ==================== MAIN LAYOUT ==================== -->
+    <div class="main-layout">
+      <!-- Navigation Sidebar -->
+      <aside class="sidebar" aria-label="Primary Navigation">
+        <button class="nav-btn active" data-tab="dashboard" type="button">
+          <span data-i18n="navDashboard">Dashboard</span>
+        </button>
+        <button class="nav-btn" data-tab="tasks" type="button">
+          <span data-i18n="navTasks">All Tasks & Schedule</span>
+        </button>
+        <button class="nav-btn" data-tab="reading" type="button"><span data-i18n="navReading">Reading</span></button>
+        <button class="nav-btn" data-tab="analytics" type="button">
+          <span data-i18n="navAnalytics">Analytics & Insights</span>
+        </button>
+        <button class="nav-btn" data-tab="settings" type="button">
+          <span data-i18n="navSettings">Settings & Backup</span>
+        </button>
+      </aside>
+
+      <!-- Main Workspace -->
+      <main class="content">
+
+        <!-- ==================== TAB 1: DASHBOARD ==================== -->
+        <section id="tab-dashboard" class="tab-panel">
+          <!-- HOME HUB -->
+        <div class="hero2" id="hubHero">
+          <div class="hero2-top">
+            <div>
+              <div class="hello" id="hubHello"></div>
+              <div class="hdate" id="hubDate"></div>
+            </div>
+            <div class="donut" id="hubDonut"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="10"/><circle id="hubArc" cx="50" cy="50" r="42" fill="none" stroke="#fde68a" stroke-width="10" stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="263.89" transform="rotate(-90 50 50)"/></svg><b class="num" id="hubPct">0%</b></div>
+          </div>
+          <div class="hsum" id="hubSum"></div>
+          <div class="next" id="hubNext"></div>
+        </div>
+        <div class="tiles">
+          <div class="tile"><span class="ti">📋</span><b class="num" id="tPend">0</b><small data-i18n="tilePending">Pending</small></div>
+          <div class="tile"><span class="ti">⏱️</span><b class="num" id="tFocus">0m</b><small data-i18n="tileFocus">Focus time</small></div>
+          <div class="tile"><span class="ti">⭐</span><b class="num" id="tXp">0</b><small data-i18n="tileXp">XP points</small></div>
+          <div class="tile"><span class="ti">🔥</span><b class="num" id="tStreak">0</b><small data-i18n="tileStreak">Day streak</small></div>
+        </div>
+        <div class="card" id="hubRem"><div class="section-title"><span data-i18n="remTitle">Reminders</span></div><div id="hubRemList"></div></div>
+        <div class="card" id="hubDuty">
+          <div class="section-title"><span data-i18n="hubDutyTitle">Father's business / farm</span></div>
+          <div class="dchips" id="hubDays"></div>
+          <div class="card-sub" id="hubDutyTxt" style="margin-top:.5rem"></div>
+        </div>
+        <details class="card guide" id="hubGuide">
+          <summary data-i18n="guideTitle">How to use this app (30 seconds)</summary>
+          <ol>
+            <li data-i18n="guide1"><b>Plan:</b> add tasks below — pick a category and a day.</li>
+            <li data-i18n="guide2"><b>Do:</b> press Focus on a task, finish it, then tick it done.</li>
+            <li data-i18n="guide3"><b>Grow:</b> tick your prayers, keep your streak, earn XP and ranks.</li>
+            <li data-i18n="guide4"><b>Review:</b> open Insights each week to see your balance.</li>
+          </ol>
+        </details>
+        <span class="hidden" id="statTotalPending"></span><span class="hidden" id="statCompletedRate"></span><span class="hidden" id="statFocusXp"></span>
+        <!-- Active Task Focus Timer & Soulful Audio Banner -->
+          <div class="focus-banner" style="margin-top: 1rem;">
+            <div class="focus-banner-top">
+              <div class="focus-clock-group">
+                <div class="ring-box">
+                  <svg viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="7" />
+                    <circle id="timerRing" cx="50" cy="50" r="42" fill="none" stroke="#f59e0b" stroke-width="7" stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="0" style="transition: stroke-dashoffset 0.4s linear;" />
+                  </svg>
+                  <span class="ring-digits num" id="timerDisplay">25:00</span>
+                </div>
+                <div class="focus-task-meta">
+                  <span class="focus-eyebrow" id="timerStatusEyebrow" data-i18n="activeFocusLabel">ACTIVE FOCUS TASK</span>
+                  <div class="focus-task-title" id="activeTaskHeading">Select a task to focus</div>
+                  <div style="font-size: 0.78rem; opacity: 0.9;" id="activeTaskSubMeta">—</div>
+                </div>
+              </div>
+
+              <!-- Duration Presets -->
+              <div class="preset-strip">
+                <button type="button" class="preset-chip num" data-mins="15">15m</button>
+                <button type="button" class="preset-chip active num" data-mins="25">25m</button>
+                <button type="button" class="preset-chip num" data-mins="45">45m</button>
+                <button type="button" class="preset-chip num" data-mins="60">60m</button>
+              </div>
+            </div>
+
+            <div class="focus-banner-bottom">
+              <div class="focus-btns">
+                <button type="button" id="timerStartBtn" class="f-btn f-btn-white" data-i18n="btnStart">Start</button>
+                <button type="button" id="timerResetBtn" class="f-btn" data-i18n="btnReset">Reset</button>
+                <button type="button" id="timerCompleteBtn" class="f-btn f-btn-gold" data-i18n="btnCompleteXp">Complete Task (+XP)</button>
+              </div>
+
+              <!-- Soulful Focus Audio Bar (Web Audio API) -->
+              <div class="audio-bar">
+                <select id="audioTrackSelect" class="audio-select" aria-label="Focus Audio Track">
+                  <option value="naat" data-i18n="trackNaat">Soft Naat Hum (نعتیہ دھن)</option>
+                  <option value="hindi" data-i18n="trackHindi">Hindi Raga Yaman (ہندی راگ)</option>
+                  <option value="arabic" data-i18n="trackArabic">Arabic Oud Hijaz (عربی عود)</option>
+                  <option value="english" data-i18n="trackEnglish">English Lo-Fi Piano (لوفائی پیانو)</option>
+                </select>
+                <button type="button" id="audioToggleBtn" class="f-btn" data-i18n="btnPlayAudio">Play Sound</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top: 1rem;">
+          <div class="section-title"><span data-i18n="salahTitle">Today's Salah</span><span class="rank-pill" id="rankPill"></span></div>
+          <div class="progress-track"><div class="progress-fill" id="rankBar" style="width:0%"></div></div>
+          <div class="card-sub" id="rankText" style="margin:0.3rem 0 0.7rem"></div>
+          <div class="card-sub" data-i18n="salahSub" style="margin-bottom:0.5rem"></div>
+          <div class="salah-row" id="salahRow"></div>
+          <div class="tip"><b data-i18n="tipTitle">Quick tip</b> · <span id="tipText"></span></div>
+        </div>
+        <!-- Quick Task Entry Card -->
+          <div class="card" style="margin-top: 1rem;">
+            <div class="section-title">
+              <span data-i18n="quickEntryTitle">Quick Task Entry</span>
+            </div>
+            <form id="quickTaskForm" class="form-grid">
+              <input id="qTitle" class="input" type="text" required data-i18n-placeholder="phTaskTitle" placeholder="Task title (e.g., Data Structures Lab, Zuhr & Quran)" />
+              <select id="qCategory" class="select"></select>
+              <select id="qPriority" class="select">
+                <option value="high" data-i18n="prioHigh">High Priority</option>
+                <option value="medium" selected data-i18n="prioMedium">Medium Priority</option>
+                <option value="low" data-i18n="prioLow">Low Priority</option>
+              </select>
+              <select id="qDay" class="select"></select>
+          <input id="qDue" type="date" class="input" data-i18n-aria="dueLbl">
+          <select id="qRepeat" class="select"><option value="none" data-i18n="repNone">Does not repeat</option><option value="daily" data-i18n="repDaily">Repeat every day</option><option value="weekly" data-i18n="repWeekly">Repeat every week</option></select>
+              <input id="qMins" class="input num" type="number" min="5" max="180" value="25" required title="Duration (Minutes)" />
+              <button class="btn btn-primary" type="submit" data-i18n="btnAddTask">Add Task</button>
+            </form>
+          </div>
+
+          <!-- 2-Column Dashboard Widgets -->
+          <div class="grid-2" style="margin-top: 1rem;">
+            <!-- Left: Category Balance Breakdown -->
+            <div class="card">
+              <div class="section-title">
+                <span data-i18n="catBalanceTitle">Category Balance Breakdown</span>
+              </div>
+              <div id="categoryBarsContainer"></div>
+            </div>
+
+            <!-- Right: Today's Priority & Upcoming Schedule -->
+            <div class="card">
+              <div class="section-title">
+                <span data-i18n="priorityScheduleTitle">Today's Priority & Upcoming Schedule</span>
+              </div>
+              <div id="dashboardScheduleList"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 2: ALL TASKS & SCHEDULE ==================== -->
+        <section id="tab-tasks" class="tab-panel hidden">
+          <div class="card">
+            <div class="section-title">
+              <span data-i18n="allTasksTitle">All Tasks & Schedule</span>
+              <button id="exportCsvBtn" class="btn" type="button" data-i18n="btnExportCsv">Export CSV</button>
+            </div>
+
+            <div class="form-grid">
+              <input id="filterSearch" class="input" type="text" data-i18n-placeholder="phSearch" placeholder="Search tasks..." />
+              <select id="filterStatus" class="select">
+                <option value="all" data-i18n="statusAll">All Status</option>
+                <option value="pending" data-i18n="statusPending">Pending</option>
+                <option value="completed" data-i18n="statusCompleted">Completed</option>
+              </select>
+              <select id="filterCategory" class="select"></select>
+              <select id="filterDay" class="select"></select>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th data-i18n="colDayDate">Day / Date</th>
+                    <th data-i18n="colTaskTitle">Task Title</th>
+                    <th data-i18n="colCategory">Category</th>
+                    <th data-i18n="colPriority">Priority</th>
+                    <th data-i18n="colDurationStatus">Duration / Status</th>
+                    <th data-i18n="colActions">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="tasksTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 3: WEEKLY GOALS & FATHER'S BUSINESS/FARM DUTY ==================== -->
+
+
+        <!-- ==================== TAB 4: ANALYTICS & INSIGHTS ==================== -->
+        <section id="tab-reading" class="tab-panel hidden"><div id="readingRoot"></div></section>
+
+      <section id="tab-analytics" class="tab-panel hidden">
+          <div class="card">
+            <div class="section-title">
+              <span data-i18n="analyticsTitle">Student Balance & Discipline Score</span>
+            </div>
+            <div style="display: flex; align-items: baseline; gap: 0.75rem; margin-bottom: 0.85rem;">
+              <div class="card-value num teal-text" id="disciplineScoreVal">0 / 100</div>
+              <span class="badge prio-low" id="disciplineRatingBadge">—</span>
+            </div>
+
+            <div class="grid-3" style="margin-bottom: 1rem;">
+              <div style="padding: 0.75rem; border-radius: 12px; background: var(--surface-alt);">
+                <div class="card-label" data-i18n="metricStudyDeen">Study & Salah Balance</div>
+                <div class="card-value num" style="font-size: 1.2rem;" id="metricStudyDeenVal">0%</div>
+              </div>
+              <div style="padding: 0.75rem; border-radius: 12px; background: var(--surface-alt);">
+                <div class="card-label" data-i18n="metricHealthWork">Health & Skill Work</div>
+                <div class="card-value num" style="font-size: 1.2rem;" id="metricHealthWorkVal">0%</div>
+              </div>
+              <div style="padding: 0.75rem; border-radius: 12px; background: var(--surface-alt);">
+                <div class="card-label" data-i18n="metricFamilyDuty">Home & Father's Duty</div>
+                <div class="card-value num" style="font-size: 1.2rem;" id="metricFamilyDutyVal">0%</div>
+              </div>
+            </div>
+
+            <div id="studentInsightsBox"></div>
+          </div>
+        <div class="card" style="margin-top:1rem"><div class="section-title"><span data-i18n="weekTitle">Last 7 days</span></div><div class="wkc" id="weekChart"></div></div>
+      </section>
+
+        <!-- ==================== TAB 5: SETTINGS & BACKUP ==================== -->
+        <section id="tab-settings" class="tab-panel hidden">
+          <div class="grid-2">
+            <div class="card">
+              <div class="section-title">
+                <span data-i18n="settingsProfileTitle">Student Profile & Data Vault</span>
+              </div>
+              <div class="form-grid">
+                <input id="semesterSelect" class="input" type="text" maxlength="40" data-i18n-placeholder="classPh">
+                <button id="backupJsonBtn" class="btn btn-primary" type="button" data-i18n="btnBackupJson">Backup JSON</button>
+                <label class="btn" style="cursor: pointer;">
+                  <span data-i18n="btnRestoreJson">Restore JSON</span>
+                  <input id="restoreJsonInput" type="file" accept="application/json,.json" class="hidden" />
+                </label>
+                <button id="resetDemoBtn" class="btn btn-danger" type="button" data-i18n="btnResetDemo">Reset Demo Data</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="section-title">
+                <span data-i18n="customCatTitle">Custom Category Adder</span>
+              </div>
+              <form id="customCatForm" class="form-grid">
+                <input id="newCatEn" class="input" type="text" required placeholder="English Name (e.g., Final Year Project)" />
+                <input id="newCatUr" class="input" type="text" required dir="rtl" placeholder="اردو نام (مثلاً: تھیسس پراجیکٹ)" />
+                <button class="btn btn-primary" type="submit" data-i18n="btnAddCat">Add Category</button>
+              </form>
+              <div id="customCatList"></div>
+            </div>
+          </div>
+        
+<h3 class="settings-head" id="goalsHead" data-i18n="goalsDutyHead">Goals & father duty</h3>
+<div class="grid-2">
+            <!-- Left Card: Category Weekly Targets -->
+            <div class="card">
+              <div class="section-title">
+                <span data-i18n="weeklyTargetsTitle">Category Weekly Targets</span>
+              </div>
+              <form id="weeklyTargetForm" class="form-grid">
+                <select id="tCategory" class="select"></select>
+                <input id="tCount" class="input num" type="number" min="1" max="50" required data-i18n-placeholder="phTargetCount" placeholder="Weekly Tasks Target" />
+                <button class="btn btn-primary" type="submit" data-i18n="btnSaveTarget">Save Target</button>
+              </form>
+              <div id="weeklyTargetsList"></div>
+            </div>
+
+            <!-- Right Card: Father's Business / Farm & Family Duty Tracker (2 Days/Week) -->
+            <div class="card">
+              <div class="section-title">
+                <span data-i18n="fatherDutyTitle">Father's Business / Farm Duty (2 Days/Week)</span>
+              </div>
+              <p class="card-sub" style="margin-bottom: 0.65rem;" data-i18n="fatherDutyDesc">
+                Select your 2 dedicated weekly days to assist your father in business/shop or agricultural fields (کھیت و باغبانی), and log completed duty sessions.
+              </p>
+
+              <!-- 7-Day Selector (Pick 2 Weekly Days) -->
+              <div class="days-grid" id="fatherDaysSelector"></div>
+
+              <!-- Log Session Form -->
+              <form id="fatherLogForm" class="form-grid" style="margin-top: 0.75rem;">
+                <select id="dutyTypeSelect" class="select">
+                  <option value="business" data-i18n="dutyBusiness">Business / Shop Assistance</option>
+                  <option value="farm" data-i18n="dutyFarm">Farm / Agricultural Fields (کھیت)</option>
+                </select>
+                <input id="dutyNoteInput" class="input" type="text" required data-i18n-placeholder="phDutyNote" placeholder="e.g., Inventory check / Crop irrigation" />
+                <button class="btn btn-gold" type="submit" data-i18n="btnLogDuty">Log Duty Day</button>
+              </form>
+
+              <!-- Monthly Consistency Progress -->
+              <div style="margin-top: 0.85rem; padding: 0.75rem; border-radius: 12px; background: var(--surface-alt);">
+                <div style="display: flex; justify-content: space-between; font-size: 0.84rem; font-weight: 700;">
+                  <span data-i18n="monthlyDutyConsistency">Monthly Consistency (Target: 8 Days/Mo)</span>
+                  <span class="num teal-text" id="dutyConsistencyText">0 / 8 Days</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" id="dutyConsistencyBar" style="width: 0%;"></div>
+                </div>
+              </div>
+
+              <!-- Recent Duty Logs -->
+              <div id="fatherDutyLogsList" style="margin-top: 0.75rem;"></div>
+            </div>
+          </div>
+        
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ==================== EDIT TASK MODAL ==================== -->
+  <div id="editTaskModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="section-title" style="margin-bottom: 0;">
+        <span data-i18n="editModalTitle">Edit Student Task</span>
+        <button type="button" id="closeEditModalBtn" class="btn btn-sm">✕</button>
+      </div>
+      <form id="editTaskForm" style="display: flex; flex-direction: column; gap: 0.7rem;">
+        <input type="hidden" id="editTaskId" />
+        <input type="text" id="editTaskTitle" class="input" required />
+        <select id="editTaskCategory" class="select"></select>
+        <div class="form-grid" style="margin-bottom: 0;">
+          <select id="editTaskPriority" class="select">
+            <option value="high" data-i18n="prioHigh">High Priority</option>
+            <option value="medium" data-i18n="prioMedium">Medium Priority</option>
+            <option value="low" data-i18n="prioLow">Low Priority</option>
+          </select>
+          <select id="editTaskDay" class="select"></select>
+            <input id="editTaskDue" type="date" class="input" data-i18n-aria="dueLbl">
+            <select id="editTaskRepeat" class="select"><option value="none" data-i18n="repNone">Does not repeat</option><option value="daily" data-i18n="repDaily">Repeat every day</option><option value="weekly" data-i18n="repWeekly">Repeat every week</option></select>
+          <input type="number" id="editTaskMins" class="input num" min="5" max="180" required />
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 0.35rem;">
+          <button type="button" id="cancelEditBtn" class="btn" data-i18n="btnCancel">Cancel</button>
+          <button type="submit" class="btn btn-primary" data-i18n="btnSaveChanges">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBox" class="toast-box" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'rahbar_student_studio_v1';
+
+      /* ==================== BILINGUAL DICTIONARY (ENGLISH / URDU) ==================== */
+      const I18N = {
+        en: {
+          appTitle: 'Rahbar Student Studio',
+          appSubtitle: 'Study • Salah • Health • Family & Work',
+          togglePrivacy: 'Hide Details',
+          showDetails: 'Show Details',
+          toggleTheme: 'Dark Mode',
+          lightMode: 'Light Mode',
+          navDashboard: 'Dashboard',
+          navTasks: 'All Tasks & Schedule',
+          navGoals: 'Weekly Goals & Duty',
+          navAnalytics: 'Analytics & Insights',
+          navSettings: 'Settings & Backup',
+          kpiTotalPending: 'Total & Pending Tasks',
+          kpiTotalSub: 'Active student responsibilities',
+          kpiCompletedRate: 'Completed & Rate',
+          kpiCompletedSub: 'Overall schedule execution',
+          kpiFocusStreak: 'Focus Time & XP',
+          kpiFocusSub: 'Deep study & work sessions',
+          activeFocusLabel: 'ACTIVE FOCUS TASK',
+          btnStart: 'Start Focus',
+          btnPause: 'Pause',
+          btnReset: 'Reset',
+          btnCompleteXp: 'Complete (+25 XP)',
+          trackNaat: 'Soft Naat Hum (نعتیہ دھن)',
+          trackHindi: 'Hindi Raga Yaman (ہندی راگ)',
+          trackArabic: 'Arabic Oud Hijaz (عربی عود)',
+          trackEnglish: 'English Lo-Fi Piano (لوفائی پیانو)',
+          btnPlayAudio: 'Play Sound',
+          btnStopAudio: 'Stop Sound',
+          quickEntryTitle: 'Quick Task Entry',
+          phTaskTitle: 'Task title (e.g., Data Structures Lab, Zuhr & Quran)',
+          prioHigh: 'High Priority',
+          prioMedium: 'Medium Priority',
+          prioLow: 'Low Priority',
+          btnAddTask: 'Add Task',
+          catBalanceTitle: 'Category Balance Breakdown',
+          priorityScheduleTitle: "Today's Priority & Upcoming Schedule",
+          allTasksTitle: 'All Tasks & Schedule',
+          btnExportCsv: 'Export CSV',
+          phSearch: 'Search tasks...',
+          statusAll: 'All Status',
+          statusPending: 'Pending',
+          statusCompleted: 'Completed',
+          filterAllCats: 'All Categories',
+          filterAllDays: 'All Days',
+          colDayDate: 'Day / Date',
+          colTaskTitle: 'Task Title',
+          colCategory: 'Category',
+          colPriority: 'Priority',
+          colDurationStatus: 'Duration / Status',
+          colActions: 'Actions',
+          weeklyTargetsTitle: 'Category Weekly Targets',
+          phTargetCount: 'Weekly Tasks Target',
+          btnSaveTarget: 'Save Target',
+          fatherDutyTitle: "Father's Business / Farm Duty (2 Days/Week)",
+          fatherDutyDesc: 'Select your 2 dedicated weekly days to assist your father in business/shop or agricultural fields, and log completed duty sessions.',
+          dutyBusiness: 'Business / Shop Assistance',
+          dutyFarm: 'Farm / Agricultural Fields (کھیت)',
+          phDutyNote: 'e.g., Inventory check / Crop irrigation',
+          btnLogDuty: 'Log Duty Day',
+          monthlyDutyConsistency: 'Monthly Consistency (Target: 8 Days/Mo)',
+          analyticsTitle: 'Student Balance & Discipline Score',
+          metricStudyDeen: 'Study & Salah Balance',
+          metricHealthWork: 'Health & Skill Work',
+          metricFamilyDuty: "Home & Father's Duty",
+          settingsProfileTitle: 'Student Profile & Data Vault',
+          btnBackupJson: 'Backup JSON',
+          classPh: 'Class / program / anything you like (optional)',
+          btnRestoreJson: 'Restore JSON',
+          btnResetDemo: 'Reset Demo Data',
+          customCatTitle: 'Custom Category Adder',
+          btnAddCat: 'Add Category',
+          editModalTitle: 'Edit Student Task',
+          btnCancel: 'Cancel',
+          btnSaveChanges: 'Save Changes',
+          btnFocus: 'Focus',
+          btnEdit: 'Edit',
+          btnDone: 'Done',
+          btnUndo: 'Undo',
+          btnDelete: 'Delete',
+          statusDoneTag: 'Completed',
+          statusPendingTag: 'Pending',
+          ratingStrong: 'Exemplary Balance',
+          ratingSteady: 'Steady Discipline',
+          ratingNeedsFocus: 'Needs Attention'
+        },
+        ur: {
+          appTitle: 'رہبر — سٹوڈنٹ لائف سٹوڈیو',
+          appSubtitle: 'تعلیم • نماز • صحت • گھریلو و کاروباری ذمہ داریاں',
+          togglePrivacy: 'تفصیل چھپائیں',
+          showDetails: 'تفصیل دکھائیں',
+          toggleTheme: 'ڈارک موڈ',
+          lightMode: 'لائٹ موڈ',
+          navDashboard: 'ڈیش بورڈ',
+          navTasks: 'تمام امور و شیڈول',
+          navGoals: 'ہفتہ وار اہداف اور ذمہ داری',
+          navAnalytics: 'تجزیات اور کارکردگی',
+          navSettings: 'ترتیبات اور بیک اپ',
+          kpiTotalPending: 'کل اور باقی ماندہ امور',
+          kpiTotalSub: 'طالب علم کی فعال ذمہ داریاں',
+          kpiCompletedRate: 'مکمل شدہ اور شرح',
+          kpiCompletedSub: 'مجموعی شیڈول کی تکمیل',
+          kpiFocusStreak: 'فوکس وقت اور پوائنٹس',
+          kpiFocusSub: 'مطالعہ اور کام کے سیشنز',
+          activeFocusLabel: 'موجودہ زیرِ توجہ کام',
+          btnStart: 'فوکس شروع کریں',
+          btnPause: 'وقفہ',
+          btnReset: 'ری سیٹ',
+          btnCompleteXp: 'مکمل کریں (+25 XP)',
+          trackNaat: 'ہلکی نعتیہ دھن (Soft Naat)',
+          trackHindi: 'ہندی راگ یمن (Hindi Raga)',
+          trackArabic: 'عربی عود حجاز (Arabic Oud)',
+          trackEnglish: 'انگلش لوفائی پیانو (Lo-Fi)',
+          btnPlayAudio: 'دھن چلائیں',
+          btnStopAudio: 'آواز بند کریں',
+          quickEntryTitle: 'فوری اندراج (نیا کام)',
+          phTaskTitle: 'کام کا عنوان (مثلاً: ڈیٹا اسٹرکچر لیب، ظہر و تلاوت)',
+          prioHigh: 'زیادہ اہم',
+          prioMedium: 'درمیانی ترجیح',
+          prioLow: 'عام ترجیح',
+          btnAddTask: 'شامل کریں',
+          catBalanceTitle: 'شعبہ جات کا توازن',
+          priorityScheduleTitle: 'آج کے اہم امور اور آئندہ شیڈول',
+          allTasksTitle: 'تمام امور و ہفتہ وار شیڈول',
+          btnExportCsv: 'CSV برآمد کریں',
+          phSearch: 'کام تلاش کریں...',
+          statusAll: 'تمام حالتیں',
+          statusPending: 'باقی ماندہ',
+          statusCompleted: 'مکمل شدہ',
+          filterAllCats: 'تمام زمرہ جات',
+          filterAllDays: 'تمام دن',
+          colDayDate: 'دن / تاریخ',
+          colTaskTitle: 'کام کا عنوان',
+          colCategory: 'شعبہ',
+          colPriority: 'ترجیح',
+          colDurationStatus: 'دورانیہ / حالت',
+          colActions: 'عمل',
+          weeklyTargetsTitle: 'ہفتہ وار شعبہ جاتی اہداف',
+          phTargetCount: 'ہفتہ وار ہدف (تعداد)',
+          btnSaveTarget: 'ہدف محفوظ کریں',
+          fatherDutyTitle: 'والد کے کاروبار / کھیت میں ذمہ داری (ہفتے میں 2 دن)',
+          fatherDutyDesc: 'والد صاحب کے کاروبار، دکان یا کھیت و باغبانی میں ہاتھ بٹانے کے لیے ہفتے کے 2 مخصوص دن منتخب کریں اور حاضری درج کریں۔',
+          dutyBusiness: 'کاروبار / دکان میں معاونت',
+          dutyFarm: 'کھیت اور زرعی امور',
+          phDutyNote: 'مثلاً: حساب کتاب یا فصل کو پانی دینا',
+          btnLogDuty: 'آج کی حاضری درج کریں',
+          monthlyDutyConsistency: 'ماہانہ تسلسل (ہدف: 8 دن فی ماہ)',
+          analyticsTitle: 'طالب علم توازن اور نظم و ضبط اسکور',
+          metricStudyDeen: 'تعلیم اور نماز کا توازن',
+          metricHealthWork: 'صحت اور اسکل ورک',
+          metricFamilyDuty: 'گھریلو اور والد کی خدمت',
+          settingsProfileTitle: 'طالب علم پروفائل اور ڈیٹا والٹ',
+          btnBackupJson: 'بیک اپ محفوظ کریں',
+          classPh: 'کلاس / پروگرام / جو چاہیں لکھیں (اختیاری)',
+          btnRestoreJson: 'بیک اپ بحال کریں',
+          btnResetDemo: 'نمونہ ڈیٹا بحال کریں',
+          customCatTitle: 'نیا زمرہ شامل کریں',
+          btnAddCat: 'زمرہ شامل کریں',
+          editModalTitle: 'کام میں ترمیم کریں',
+          btnCancel: 'منسوخ کریں',
+          btnSaveChanges: 'تبدیلیاں محفوظ کریں',
+          btnFocus: 'فوکس',
+          btnEdit: 'ترمیم',
+          btnDone: 'مکمل',
+          btnUndo: 'واپس',
+          btnDelete: 'حذف',
+          statusDoneTag: 'مکمل شدہ',
+          statusPendingTag: 'باقی',
+          ratingStrong: 'مثالی توازن',
+          ratingSteady: 'مستقل مزاجی',
+          ratingNeedsFocus: 'توجہ طلب'
+        }
+      };
+
+      const DEFAULT_CATEGORIES = [
+        { id: 'education', en: 'Education & University', ur: 'تعلیم و یونیورسٹی', color: '#0284c7', custom: false },
+        { id: 'deen', en: 'Salah & Religious Duties', ur: 'نماز اور دینی امور', color: '#0f766e', custom: false },
+        { id: 'health', en: 'Health & Fitness', ur: 'صحت و ورزش', color: '#16a34a', custom: false },
+        { id: 'work', en: 'Freelance & Skill Work', ur: 'ورک اور اسکلز', color: '#6366f1', custom: false },
+        { id: 'home', en: 'Household Chores', ur: 'گھریلو امور کی انجام دہی', color: '#ec4899', custom: false },
+        { id: 'father_duty', en: "Father's Business / Farm (2d/wk)", ur: 'والد کے ساتھ کاروبار / کھیت (2 دن)', color: '#d97706', custom: false }
+      ];
+
+      const WEEK_DAYS = [
+        { id: 'Monday', en: 'Monday', ur: 'پیر' },
+        { id: 'Tuesday', en: 'Tuesday', ur: 'منگل' },
+        { id: 'Wednesday', en: 'Wednesday', ur: 'بدھ' },
+        { id: 'Thursday', en: 'Thursday', ur: 'جمعرات' },
+        { id: 'Friday', en: 'Friday', ur: 'جمعہ' },
+        { id: 'Saturday', en: 'Saturday', ur: 'ہفتہ' },
+        { id: 'Sunday', en: 'Sunday', ur: 'اتوار' }
+      ];
+
+      function createDefaultState() {
+        const todayIso = new Date().toISOString().split('T')[0];
+        return {
+          lang: 'en',
+          theme: (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light',
+          privacyMode: false,
+          semester: '',
+          activeTaskId: 'rb-1',
+          targetMinutes: 25,
+          remainingSeconds: 25 * 60,
+          focusMinutesTotal: 50,
+          xp: 120,
+          selectedTrack: 'naat',
+          categories: JSON.parse(JSON.stringify(DEFAULT_CATEGORIES)),
+          tasks: [
+            {
+              id: 'rb-1',
+              title: 'Complete Data Structures Lab Assignment & Quiz Prep',
+              category: 'education',
+              priority: 'high',
+              day: 'Thursday',
+              date: todayIso,
+              minutes: 45,
+              completed: false
+            },
+            {
+              id: 'rb-2',
+              title: "Fajr & Zuhr Jama'ah + 1 Ruku Quran Tilawat",
+              category: 'deen',
+              priority: 'high',
+              day: 'Thursday',
+              date: todayIso,
+              minutes: 25,
+              completed: true
+            },
+            {
+              id: 'rb-3',
+              title: '30-Min Evening Walk, Stretching & Hydration',
+              category: 'health',
+              priority: 'medium',
+              day: 'Thursday',
+              date: todayIso,
+              minutes: 30,
+              completed: false
+            },
+            {
+              id: 'rb-4',
+              title: "Assist Father at Business / Agricultural Farm (Day 1 of 2)",
+              category: 'father_duty',
+              priority: 'high',
+              day: 'Saturday',
+              date: todayIso,
+              minutes: 60,
+              completed: false
+            },
+            {
+              id: 'rb-5',
+              title: 'Home Grocery & Monthly Utility Bill Run',
+              category: 'home',
+              priority: 'medium',
+              day: 'Friday',
+              date: todayIso,
+              minutes: 30,
+              completed: false
+            },
+            {
+              id: 'rb-6',
+              title: 'Python & FinTech Portfolio Project Practice',
+              category: 'work',
+              priority: 'medium',
+              day: 'Sunday',
+              date: todayIso,
+              minutes: 45,
+              completed: false
+            }
+          ],
+          weeklyTargets: {
+            education: 6,
+            deen: 7,
+            health: 5,
+            work: 4,
+            home: 3,
+            father_duty: 2
+          },
+          fatherDutyDays: ['Saturday', 'Sunday'],
+          fatherDutyLogs: [
+            { id: 'fd-1', type: 'business', note: 'Shop stock & ledger check with Father', date: todayIso },
+            { id: 'fd-2', type: 'farm', note: 'Morning field inspection & irrigation support', date: todayIso }
+          ]
+        };
+      }
+
+      let state = loadState();
+      let timerInterval = null;
+      let isRunning = false;
+      let secondCounter = 0;
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return createDefaultState();
+          const parsed = JSON.parse(raw);
+          const def = createDefaultState();
+          return {
+            ...def,
+            ...parsed,
+            categories: Array.isArray(parsed.categories) && parsed.categories.length ? parsed.categories : def.categories,
+            tasks: Array.isArray(parsed.tasks) ? parsed.tasks : def.tasks,
+            weeklyTargets: parsed.weeklyTargets || def.weeklyTargets,
+            fatherDutyDays: Array.isArray(parsed.fatherDutyDays) ? parsed.fatherDutyDays : def.fatherDutyDays,
+            fatherDutyLogs: Array.isArray(parsed.fatherDutyLogs) ? parsed.fatherDutyLogs : def.fatherDutyLogs
+          };
+        } catch (e) {
+          return createDefaultState();
+        }
+      }
+
+      let DBREF = null, dbT = 0;
+      function saveState() {
+        state.u = Date.now();
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+        if (DBREF) {
+          clearTimeout(dbT);
+          dbT = setTimeout(() => { try { DBREF.set({ j: JSON.stringify(state) }).catch(() => {}); } catch (e) {} }, 700);
+        }
+      }
+
+      /* ==================== OFFLINE WEB AUDIO ENGINE (NAAT HUM, HINDI, ARABIC, LO-FI) ==================== */
+      const AudioStudio = (function () {
+        let ctx = null;
+        let masterGain = null;
+        let timer = null;
+        let drone = [];
+        let playing = false;
+        let step = 0;
+
+        const SCALES = {
+          naat: { tempo: 1300, notes: [293.66, 329.63, 349.23, 392.00, 440.00, 392.00, 349.23, 329.63], type: 'sine' },
+          hindi: { tempo: 750, notes: [261.63, 293.66, 329.63, 369.99, 392.00, 440.00, 493.88, 523.25], type: 'triangle' },
+          arabic: { tempo: 700, notes: [293.66, 311.13, 369.99, 392.00, 440.00, 466.16, 440.00, 392.00], type: 'triangle' },
+          english: { tempo: 1100, notes: [261.63, 329.63, 392.00, 493.88, 440.00, 392.00, 329.63], type: 'sine' }
+        };
+
+        function initCtx() {
+          if (!ctx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            ctx = new AC();
+            masterGain = ctx.createGain();
+            masterGain.gain.value = 0.14;
+            masterGain.connect(ctx.destination);
+          }
+          if (ctx.state === 'suspended') ctx.resume();
+        }
+
+        function stopDrone() {
+          drone.forEach(n => { try { n.stop(); n.disconnect(); } catch (e) {} });
+          drone = [];
+        }
+
+        function start(trackId) {
+          initCtx();
+          stop(false);
+          playing = true;
+          step = 0;
+          const cfg = SCALES[trackId] || SCALES.naat;
+
+          // Warm background tanpura/pad drone
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = 146.83;
+          g.gain.value = 0.04;
+          osc.connect(g);
+          g.connect(masterGain);
+          osc.start();
+          drone.push(osc, g);
+
+          const tick = () => {
+            if (!playing) return;
+            const freq = cfg.notes[step % cfg.notes.length];
+            const now = ctx.currentTime;
+            const noteOsc = ctx.createOscillator();
+            const noteGain = ctx.createGain();
+            noteOsc.type = cfg.type;
+            noteOsc.frequency.setValueAtTime(freq, now);
+            noteGain.gain.setValueAtTime(0.001, now);
+            noteGain.gain.linearRampToValueAtTime(0.12, now + 0.08);
+            noteGain.gain.exponentialRampToValueAtTime(0.0001, now + 1.4);
+            noteOsc.connect(noteGain);
+            noteGain.connect(masterGain);
+            noteOsc.start(now);
+            noteOsc.stop(now + 1.45);
+            step++;
+          };
+
+          tick();
+          timer = setInterval(tick, cfg.tempo);
+          updateAudioBtn();
+        }
+
+        function stop(updateUi = true) {
+          playing = false;
+          if (timer) { clearInterval(timer); timer = null; }
+          stopDrone();
+          if (updateUi) updateAudioBtn();
+        }
+
+        function toggle(trackId) {
+          if (playing) stop(true);
+          else start(trackId);
+        }
+
+        return { start, stop, toggle, isPlaying: () => playing };
+      })();
+
+      /* ==================== HELPER FUNCTIONS ==================== */
+      function t(key) {
+        return (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
+      }
+
+      function esc(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function maskText(str) {
+        return state.privacyMode ? '••••••' : str;
+      }
+
+      function getCategoryObj(id) {
+        return state.categories.find(c => c.id === id) || state.categories[0];
+      }
+
+      function getCategoryLabel(id) {
+        const c = getCategoryObj(id);
+        return state.lang === 'ur' ? c.ur : c.en;
+      }
+
+      function getDayLabel(dayId) {
+        const d = WEEK_DAYS.find(item => item.id === dayId);
+        if (!d) return dayId;
+        return state.lang === 'ur' ? d.ur : d.en;
+      }
+
+      function showToast(msg) {
+        if (/complete|added|logged|مکمل|شامل|درج/i.test(msg)) { confetti(22); }
+        const box = document.getElementById('toastBox');
+        box.textContent = msg;
+        box.style.display = 'block';
+        setTimeout(() => { box.style.display = 'none'; }, 2600);
+      }
+
+      function formatClock(secs) {
+        const m = Math.floor(Math.max(0, secs) / 60);
+        const s = Math.floor(Math.max(0, secs) % 60);
+        return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      }
+
+      /* ==================== FOCUS TIMER CONTROLS ==================== */
+      function getActiveTask() {
+        let task = state.tasks.find(item => item.id === state.activeTaskId);
+        if (!task) {
+          task = state.tasks.find(item => !item.completed) || state.tasks[0] || null;
+          state.activeTaskId = task ? task.id : null;
+        }
+        return task;
+      }
+
+      function startFocusOnTask(taskId) {
+        const task = state.tasks.find(item => item.id === taskId);
+        if (!task) return;
+        pauseTimer();
+        state.activeTaskId = task.id;
+        state.targetMinutes = Number(task.minutes) || 25;
+        state.remainingSeconds = state.targetMinutes * 60;
+        secondCounter = 0;
+        saveState();
+        renderAll();
+        startTimer();
+      }
+
+      let endAt = 0, creditedMin = 0, inBreak = false, prevTarget = 25, bctx = null;
+      function chimeEnd() {
+        try {
+          bctx = bctx || new (window.AudioContext || window.webkitAudioContext)();
+          if (bctx.state === 'suspended') bctx.resume();
+          [523, 659, 784].forEach((f, k) => {
+            const o = bctx.createOscillator(), g = bctx.createGain(), at = bctx.currentTime + k * 0.18;
+            o.frequency.value = f; g.gain.setValueAtTime(0.0001, at); g.gain.exponentialRampToValueAtTime(0.2, at + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, at + 0.5);
+            o.connect(g); g.connect(bctx.destination); o.start(at); o.stop(at + 0.55);
+          });
+        } catch (e) {}
+        try { navigator.vibrate && navigator.vibrate([200, 100, 200]); } catch (e) {}
+      }
+      function tickTimer() {
+        const rem = Math.max(0, Math.ceil((endAt - Date.now()) / 1000));
+        state.remainingSeconds = rem;
+        const total = (state.targetMinutes || 25) * 60;
+        if (!inBreak) {
+          const em = Math.floor((total - rem) / 60);
+          if (em > creditedMin) {
+            const d = em - creditedMin; creditedMin = em;
+            state.focusMinutesTotal = (state.focusMinutesTotal || 0) + d; state.xp = (state.xp || 0) + 2 * d;
+            logDay('focus', d); markDay(); saveState(); renderKpis(); renderHub();
+          }
+        }
+        renderTimer();
+        if (rem <= 0) {
+          pauseTimer(); chimeEnd(); notify(t('sessDone'));
+          if (inBreak && state.targetMinutes === 5) {
+            inBreak = false; state.targetMinutes = prevTarget; state.remainingSeconds = prevTarget * 60; saveState(); renderAll();
+            showToast(t('breakOver'));
+          } else {
+            inBreak = false; state.xp = (state.xp || 0) + 25; logDay('sess', 1); saveState();
+            prevTarget = state.targetMinutes || 25; inBreak = true; state.targetMinutes = 5; state.remainingSeconds = 300; renderAll();
+            showToast(t('sessDone')); startTimer();
+          }
+        }
+      }
+      function startTimer() {
+        if (isRunning) return;
+        if (state.remainingSeconds <= 0) state.remainingSeconds = (state.targetMinutes || 25) * 60;
+        isRunning = true;
+        const total = (state.targetMinutes || 25) * 60;
+        creditedMin = Math.floor((total - state.remainingSeconds) / 60);
+        endAt = Date.now() + state.remainingSeconds * 1000;
+        try { bctx = bctx || new (window.AudioContext || window.webkitAudioContext)(); bctx.resume && bctx.resume(); } catch (e) {}
+        renderTimer();
+        timerInterval = setInterval(tickTimer, 400);
+      }
+      document.addEventListener('visibilitychange', () => { if (!document.hidden && isRunning) tickTimer(); });
+
+      function pauseTimer() {
+        isRunning = false;
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+        renderTimer();
+      }
+
+      function resetTimer() {
+        pauseTimer();
+        if (inBreak) { inBreak = false; state.targetMinutes = prevTarget; }
+        state.remainingSeconds = (state.targetMinutes || 25) * 60;
+        secondCounter = 0;
+        saveState();
+        renderTimer();
+      }
+
+      function completeActiveTask() {
+        const task = getActiveTask();
+        if (!task) return;
+        pauseTimer();
+        if (!task.completed) {
+          task.completed = true;
+          state.xp = (state.xp || 0) + 25;
+        }
+        const nextTask = state.tasks.find(item => !item.completed && item.id !== task.id);
+        if (nextTask) {
+          state.activeTaskId = nextTask.id;
+          state.targetMinutes = Number(nextTask.minutes) || 25;
+          state.remainingSeconds = state.targetMinutes * 60;
+        }
+        saveState();
+        renderAll();
+        showToast(state.lang === 'ur' ? 'کام مکمل ہو گیا! +25 XP' : 'Task completed! +25 XP earned');
+      }
+
+      /* ==================== UI RENDERING ==================== */
+      function applyLanguageAndTheme() {
+        const isUr = state.lang === 'ur';
+        document.documentElement.lang = isUr ? 'ur' : 'en';
+        document.documentElement.dir = isUr ? 'rtl' : 'ltr';
+        document.documentElement.setAttribute('data-theme', state.theme);
+
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.getAttribute('data-i18n');
+          el.textContent = t(key);
+        });
+
+        document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+          const key = el.getAttribute('data-i18n-placeholder');
+          el.setAttribute('placeholder', t(key));
+        });
+
+        document.getElementById('privacyBtn').textContent = state.privacyMode ? t('showDetails') : t('togglePrivacy');
+        document.getElementById('themeBtn').textContent = state.theme === 'dark' ? t('lightMode') : t('toggleTheme');
+        document.getElementById('headerSemesterBadge').textContent = state.semester;
+        document.getElementById('semesterSelect').value = state.semester;
+      }
+
+      function populateSelects() {
+        const catOpts = state.categories.map(c =>
+          `<option value="${esc(c.id)}">${esc(state.lang === 'ur' ? c.ur : c.en)}</option>`
+        ).join('');
+
+        ['qCategory', 'tCategory', 'editTaskCategory'].forEach(id => {
+          const el = document.getElementById(id);
+          const prev = el.value;
+          el.innerHTML = catOpts;
+          if (prev && state.categories.some(c => c.id === prev)) el.value = prev;
+        });
+
+        const fCat = document.getElementById('filterCategory');
+        const prevFCat = fCat.value || 'all';
+        fCat.innerHTML = `<option value="all">${esc(t('filterAllCats'))}</option>` + catOpts;
+        fCat.value = prevFCat;
+
+        const dayOpts = WEEK_DAYS.map(d =>
+          `<option value="${d.id}">${esc(state.lang === 'ur' ? d.ur : d.en)}</option>`
+        ).join('');
+
+        ['qDay', 'editTaskDay'].forEach(id => {
+          const el = document.getElementById(id);
+          const prev = el.value;
+          el.innerHTML = dayOpts;
+          if (prev) el.value = prev;
+        });
+
+        const fDay = document.getElementById('filterDay');
+        const prevFDay = fDay.value || 'all';
+        fDay.innerHTML = `<option value="all">${esc(t('filterAllDays'))}</option>` + dayOpts;
+        fDay.value = prevFDay;
+      }
+
+      function renderKpis() {
+        const total = state.tasks.length;
+        const completed = state.tasks.filter(item => item.completed).length;
+        const pending = total - completed;
+        const pct = total > 0 ? Math.round((completed / total) * 100) : 0;
+
+        document.getElementById('statTotalPending').textContent = `${total} / ${pending}`;
+        document.getElementById('statCompletedRate').textContent = `${completed} (${pct}%)`;
+        document.getElementById('statFocusXp').textContent = `${state.focusMinutesTotal || 0}m • ${state.xp || 0} XP`;
+      }
+
+      function renderTimer() {
+        const activeTask = getActiveTask();
+        const totalSecs = Math.max(1, (state.targetMinutes || 25) * 60);
+        const remSecs = Math.max(0, state.remainingSeconds);
+
+        document.getElementById('timerDisplay').textContent = formatClock(remSecs);
+        const circ = 263.89;
+        document.getElementById('timerRing').style.strokeDashoffset = circ * (1 - remSecs / totalSecs);
+
+        document.querySelectorAll('.preset-chip').forEach(btn => {
+          btn.classList.toggle('active', Number(btn.getAttribute('data-mins')) === state.targetMinutes);
+        });
+
+        document.getElementById('timerStartBtn').textContent = isRunning ? t('btnPause') : t('btnStart');
+        renderBreakLabel();
+
+        if (activeTask) {
+          document.getElementById('activeTaskHeading').textContent = maskText(activeTask.title);
+          document.getElementById('activeTaskSubMeta').textContent =
+            `${getCategoryLabel(activeTask.category)} • ${getDayLabel(activeTask.day)} • ${activeTask.minutes} ${state.lang === 'ur' ? 'منٹ' : 'min'}`;
+        } else {
+          document.getElementById('activeTaskHeading').textContent = state.lang === 'ur' ? 'کوئی کام منتخب کریں' : 'Select a task to focus';
+          document.getElementById('activeTaskSubMeta').textContent = '—';
+        }
+      }
+
+      function renderBreakLabel() {
+        const e = document.getElementById('timerStatusEyebrow');
+        if (e) e.textContent = (inBreak && state.targetMinutes === 5) ? t('breakTime') : t('activeFocusLabel');
+      }
+      function updateAudioBtn() {
+        document.getElementById('audioToggleBtn').textContent = AudioStudio.isPlaying() ? t('btnStopAudio') : t('btnPlayAudio');
+      }
+
+      function renderDashboardWidgets() {
+        // Left: Category Balance Breakdown
+        const barsBox = document.getElementById('categoryBarsContainer');
+        barsBox.innerHTML = state.categories.map(cat => {
+          const catTasks = state.tasks.filter(item => item.category === cat.id);
+          const doneCount = catTasks.filter(item => item.completed).length;
+          const totalCount = catTasks.length;
+          const pct = totalCount > 0 ? Math.round((doneCount / totalCount) * 100) : 0;
+
+          return `
+            <div style="margin-bottom: 0.78rem;">
+              <div style="display: flex; justify-content: space-between; font-size: 0.84rem; font-weight: 600;">
+                <span style="display: flex; align-items: center; gap: 0.45rem;">
+                  <span style="width: 9px; height: 9px; border-radius: 50%; background: ${cat.color}; display: inline-block;"></span>
+                  <span>${esc(state.lang === 'ur' ? cat.ur : cat.en)}</span>
+                </span>
+                <span class="num">${doneCount} / ${totalCount} (${pct}%)</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width: ${pct}%; background: ${cat.color};"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        // Right: Today's Priority & Upcoming Schedule
+        const schedBox = document.getElementById('dashboardScheduleList');
+        const prioRank = { high: 3, medium: 2, low: 1 };
+        const prioritized = [...state.tasks]
+          .sort((a, b) => Number(a.completed) - Number(b.completed) || (prioRank[b.priority] - prioRank[a.priority]))
+          .slice(0, 6);
+
+        if (prioritized.length === 0) {
+          schedBox.innerHTML = `<p class="card-sub">${state.lang === 'ur' ? 'ابھی کوئی کام درج نہیں۔' : 'No tasks scheduled yet.'}</p>`;
+          return;
+        }
+
+        schedBox.innerHTML = prioritized.map(task => {
+          const cat = getCategoryObj(task.category);
+          return `
+            <div class="task-item ${task.completed ? 'completed' : ''}">
+              <div style="min-width: 0; flex: 1;">
+                <div class="task-name" style="font-weight: 700; font-size: 0.9rem;">${esc(maskText(task.title))}</div>
+                <div style="font-size: 0.75rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.15rem;">
+                  <span style="color: ${cat.color}; font-weight: 700;">${esc(getCategoryLabel(task.category))}</span>
+                  <span>•</span>
+                  <span>${esc(getDayLabel(task.day))}</span>
+                  <span>•</span>
+                  <span class="num">${task.minutes}m</span>
+                </div>
+              </div>
+              <div style="display: flex; gap: 0.35rem; flex-shrink: 0;">
+                ${!task.completed ? `<button type="button" class="btn btn-sm" onclick="window.focusTask('${esc(task.id)}')">${esc(t('btnFocus'))}</button>` : ''}
+                <button type="button" class="btn btn-sm btn-primary" onclick="window.toggleTask('${esc(task.id)}')">
+                  ${task.completed ? '↺' : '✓'}
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderAllTasksTable() {
+        const q = (document.getElementById('filterSearch').value || '').trim().toLowerCase();
+        const statusF = document.getElementById('filterStatus').value;
+        const catF = document.getElementById('filterCategory').value;
+        const dayF = document.getElementById('filterDay').value;
+
+        const filtered = state.tasks.filter(task => {
+          if (statusF === 'pending' && task.completed) return false;
+          if (statusF === 'completed' && !task.completed) return false;
+          if (catF !== 'all' && task.category !== catF) return false;
+          if (dayF !== 'all' && task.day !== dayF) return false;
+          if (q && !task.title.toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        const tbody = document.getElementById('tasksTableBody');
+        if (filtered.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color: var(--muted); padding: 1.5rem;">${state.lang === 'ur' ? 'کوئی متعلقہ کام نہیں ملا۔' : 'No matching tasks found.'}</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = filtered.map(task => {
+          const cat = getCategoryObj(task.category);
+          return `
+            <tr style="${task.completed ? 'opacity: 0.65;' : ''}">
+              <td>
+                <div style="font-weight: 700;">${esc(getDayLabel(task.day))}</div>
+                <div class="num" style="font-size: 0.74rem; color: var(--muted);">${esc(task.date || '')}</div>
+              </td>
+              <td style="${task.completed ? 'text-decoration: line-through;' : 'font-weight: 600;'}">${esc(maskText(task.title))}${task.due ? `<div class="num dueTag${(!task.completed && task.due < new Date().toISOString().split('T')[0]) ? ' late' : ''}">📅 ${esc(task.due)}</div>` : ''}${task.repeat && task.repeat !== 'none' ? `<div class="dueTag">🔁 ${esc(t(task.repeat === 'daily' ? 'repDaily' : 'repWeekly'))}</div>` : ''}</td>
+              <td><span class="badge" style="background: ${cat.color}18; color: ${cat.color};">${esc(getCategoryLabel(task.category))}</span></td>
+              <td><span class="badge prio-${esc(task.priority)}">${esc(t('prio' + task.priority.charAt(0).toUpperCase() + task.priority.slice(1)))}</span></td>
+              <td class="num">${task.minutes}m • ${esc(task.completed ? t('statusDoneTag') : t('statusPendingTag'))}</td>
+              <td>
+                <div style="display: flex; gap: 0.35rem; flex-wrap: wrap;">
+                  <button type="button" class="btn btn-sm" onclick="window.focusTask('${esc(task.id)}')">${esc(t('btnFocus'))}</button>
+                  <button type="button" class="btn btn-sm" onclick="window.openEditTask('${esc(task.id)}')">${esc(t('btnEdit'))}</button>
+                  <button type="button" class="btn btn-sm btn-primary" onclick="window.toggleTask('${esc(task.id)}')">${esc(task.completed ? t('btnUndo') : t('btnDone'))}</button>
+                  <button type="button" class="btn btn-danger" onclick="window.deleteTask('${esc(task.id)}')">${esc(t('btnDelete'))}</button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      function renderGoalsAndFatherDuty() {
+        // Left: Category Weekly Targets
+        const listEl = document.getElementById('weeklyTargetsList');
+        listEl.innerHTML = Object.entries(state.weeklyTargets).map(([catId, target]) => {
+          const doneCount = state.tasks.filter(item => item.category === catId && item.completed).length;
+          const cap = Math.max(1, Number(target) || 1);
+          const pct = Math.min(100, Math.round((doneCount / cap) * 100));
+          return `
+            <div style="margin-top: 0.85rem;">
+              <div style="display: flex; justify-content: space-between; font-size: 0.86rem; font-weight: 600;">
+                <span>${esc(getCategoryLabel(catId))}</span>
+                <span class="num">${doneCount} / ${cap} (${pct}%)</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill ${pct >= 100 ? 'done' : ''}" style="width: ${pct}%;"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        // Right: 7-Day Selector for Father's Business/Farm (2 Days/Week)
+        const daysGrid = document.getElementById('fatherDaysSelector');
+        daysGrid.innerHTML = WEEK_DAYS.map(d => {
+          const selected = state.fatherDutyDays.includes(d.id);
+          return `
+            <button type="button" class="day-pill ${selected ? 'selected' : ''}" onclick="window.toggleFatherDay('${d.id}')">
+              ${esc(state.lang === 'ur' ? d.ur : d.en)}
+            </button>
+          `;
+        }).join('');
+
+        const logsCount = state.fatherDutyLogs.length;
+        const pctMonthly = Math.min(100, Math.round((logsCount / 8) * 100));
+        document.getElementById('dutyConsistencyText').textContent = `${logsCount} / 8 ${state.lang === 'ur' ? 'دن' : 'Days'}`;
+        document.getElementById('dutyConsistencyBar').style.width = `${pctMonthly}%`;
+
+        const logsList = document.getElementById('fatherDutyLogsList');
+        logsList.innerHTML = state.fatherDutyLogs.slice(-4).reverse().map(log => `
+          <div class="task-item">
+            <div>
+              <div style="font-weight: 700; font-size: 0.85rem;">
+                <span class="badge prio-medium">${esc(log.type === 'farm' ? t('dutyFarm') : t('dutyBusiness'))}</span>
+                <span>${esc(maskText(log.note))}</span>
+              </div>
+              <div class="num" style="font-size: 0.74rem; color: var(--muted);">${esc(log.date)}</div>
+            </div>
+            <button type="button" class="btn btn-danger" onclick="window.deleteFatherLog('${esc(log.id)}')">✕</button>
+          </div>
+        `).join('');
+      }
+
+      function renderAnalytics() {
+        const domainRate = ids => {
+          const subset = state.tasks.filter(item => ids.includes(item.category));
+          if (!subset.length) return 50;
+          const done = subset.filter(item => item.completed).length;
+          return Math.round((done / subset.length) * 100);
+        };
+
+        const studyDeen = domainRate(['education', 'deen']);
+        const healthWork = domainRate(['health', 'work']);
+        const familyDuty = domainRate(['home', 'father_duty']);
+        const score = Math.round((studyDeen * 0.4) + (healthWork * 0.3) + (familyDuty * 0.3));
+
+        document.getElementById('disciplineScoreVal').textContent = `${score} / 100`;
+        document.getElementById('disciplineRatingBadge').textContent =
+          score >= 75 ? t('ratingStrong') : score >= 45 ? t('ratingSteady') : t('ratingNeedsFocus');
+
+        document.getElementById('metricStudyDeenVal').textContent = `${studyDeen}%`;
+        document.getElementById('metricHealthWorkVal').textContent = `${healthWork}%`;
+        document.getElementById('metricFamilyDutyVal').textContent = `${familyDuty}%`;
+
+        const selectedDaysLabel = state.fatherDutyDays.map(getDayLabel).join(' & ');
+        const insights = state.lang === 'ur'
+          ? [
+              `تعلیم اور نماز کے شعبے میں آپ کی تکمیل کی شرح ${studyDeen}% ہے — صبح کے اوقات مطالعہ اور تلاوت کے لیے بہترین ہیں۔`,
+              `والد صاحب کے کاروبار یا کھیت میں معاونت کے لیے آپ کے ہفتہ وار مقررہ دن: ${selectedDaysLabel || 'منتخب کریں'}۔`,
+              `صحت اور ورزش کے لیے روزانہ کم از کم 30 منٹ چہل قدمی کو برقرار رکھیں تاکہ تعلیمی کارکردگی بہتر رہے۔`
+            ]
+          : [
+              `Your combined Education & Salah completion rate is ${studyDeen}% — anchoring morning hours around Fajr and lectures builds peak momentum.`,
+              `Your 2 weekly days dedicated to assisting your Father in Business/Farm are scheduled on: ${selectedDaysLabel || 'Not selected'}.`,
+              `Maintaining your Health & Skill Work balance (${healthWork}%) prevents semester burnout and strengthens long-term career readiness.`
+            ];
+
+        document.getElementById('studentInsightsBox').innerHTML = insights
+          .map(msg => `<div class="insight-item">${esc(msg)}</div>`)
+          .join('');
+      }
+
+      function renderSettingsCategories() {
+        const list = document.getElementById('customCatList');
+        list.innerHTML = state.categories.map(c => `
+          <div class="task-item">
+            <div>
+              <strong>${esc(state.lang === 'ur' ? c.ur : c.en)}</strong>
+            </div>
+            ${c.custom
+              ? `<button type="button" class="btn btn-danger" onclick="window.deleteCategory('${esc(c.id)}')">${esc(t('btnDelete'))}</button>`
+              : `<span class="badge prio-low">${esc(t('coreTag'))}</span>`}
+          </div>
+        `).join('');
+      }
+
+      function renderAll() {
+        renderEngage();
+        applyLanguageAndTheme();
+        populateSelects();
+        renderKpis();
+        renderTimer();
+        updateAudioBtn();
+        renderDashboardWidgets();
+        renderAllTasksTable();
+        renderGoalsAndFatherDuty();
+        renderAnalytics();
+        renderSettingsCategories();
+      }
+
+      /* ==================== GLOBAL WINDOW HANDLERS FOR INLINE BUTTONS ==================== */
+      window.toggleTask = function (id) {
+        const task = state.tasks.find(item => item.id === id);
+        if (!task) return;
+        task.completed = !task.completed;
+        if (task.completed) { state.xp = (state.xp || 0) + 20; markDay(); confetti(18); buzz(15); }
+        saveState();
+        renderAll();
+      };
+
+      window.deleteTask = function (id) {
+        if (state.activeTaskId === id) {
+          pauseTimer();
+          state.activeTaskId = null;
+        }
+        state.tasks = state.tasks.filter(item => item.id !== id);
+        saveState();
+        renderAll();
+        showToast(state.lang === 'ur' ? 'کام حذف کر دیا گیا۔' : 'Task deleted.');
+      };
+
+      window.focusTask = function (id) {
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-tab') === 'dashboard'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('hidden', p.id !== 'tab-dashboard'));
+        startFocusOnTask(id);
+      };
+
+      window.openEditTask = function (id) {
+        const task = state.tasks.find(item => item.id === id);
+        if (!task) return;
+        document.getElementById('editTaskId').value = task.id;
+        document.getElementById('editTaskTitle').value = task.title;
+        document.getElementById('editTaskCategory').value = task.category;
+        document.getElementById('editTaskPriority').value = task.priority;
+        document.getElementById('editTaskDay').value = task.day;
+        document.getElementById('editTaskMins').value = task.minutes;
+        document.getElementById('editTaskModal').classList.add('open');
+      };
+
+      window.toggleFatherDay = function (dayId) {
+        if (state.fatherDutyDays.includes(dayId)) {
+          state.fatherDutyDays = state.fatherDutyDays.filter(d => d !== dayId);
+        } else {
+          if (state.fatherDutyDays.length >= 2) {
+            state.fatherDutyDays.shift();
+          }
+          state.fatherDutyDays.push(dayId);
+        }
+        saveState();
+        renderGoalsAndFatherDuty();
+        renderAnalytics();
+      };
+
+      window.deleteFatherLog = function (id) {
+        state.fatherDutyLogs = state.fatherDutyLogs.filter(item => item.id !== id);
+        saveState();
+        renderGoalsAndFatherDuty();
+      };
+
+      window.deleteCategory = function (id) {
+        state.categories = state.categories.filter(c => c.id !== id);
+        delete state.weeklyTargets[id];
+        saveState();
+        renderAll();
+      };
+
+      /* ==================== EVENT LISTENERS ==================== */
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const tab = btn.getAttribute('data-tab');
+          document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('hidden', p.id !== `tab-${tab}`));
+        });
+      });
+
+      document.getElementById('langBtn').addEventListener('click', () => {
+        state.lang = state.lang === 'en' ? 'ur' : 'en';
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById('themeBtn').addEventListener('click', () => {
+        state.theme = state.theme === 'light' ? 'dark' : 'light';
+        saveState();
+        applyLanguageAndTheme();
+      });
+
+      document.getElementById('privacyBtn').addEventListener('click', () => {
+        state.privacyMode = !state.privacyMode;
+        saveState();
+        renderAll();
+      });
+
+      // Focus Timer Buttons & Presets
+      document.getElementById('timerStartBtn').addEventListener('click', () => {
+        if (isRunning) pauseTimer();
+        else startTimer();
+      });
+      document.getElementById('timerResetBtn').addEventListener('click', resetTimer);
+      document.getElementById('timerCompleteBtn').addEventListener('click', completeActiveTask);
+
+      document.querySelectorAll('.preset-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          pauseTimer();
+          state.targetMinutes = Number(chip.getAttribute('data-mins')) || 25;
+          state.remainingSeconds = state.targetMinutes * 60;
+          saveState();
+          renderTimer();
+        });
+      });
+
+      // Soulful Audio Controls
+      document.getElementById('audioToggleBtn').addEventListener('click', () => {
+        const track = document.getElementById('audioTrackSelect').value;
+        state.selectedTrack = track;
+        saveState();
+        AudioStudio.toggle(track);
+      });
+
+      document.getElementById('audioTrackSelect').addEventListener('change', e => {
+        state.selectedTrack = e.target.value;
+        saveState();
+        if (AudioStudio.isPlaying()) AudioStudio.start(state.selectedTrack);
+      });
+
+      // Quick Task Creation
+      document.getElementById('quickTaskForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const title = document.getElementById('qTitle').value.trim();
+        if (!title) return;
+        const mins = Number(document.getElementById('qMins').value) || 25;
+        const newTask = {
+          id: 'rb-' + Date.now(),
+          title,
+          category: document.getElementById('qCategory').value,
+          priority: document.getElementById('qPriority').value,
+          day: document.getElementById('qDay').value,
+          date: new Date().toISOString().split('T')[0],
+          minutes: mins,
+          completed: false
+        };
+        state.tasks.unshift(newTask);
+        if (!state.activeTaskId) {
+          state.activeTaskId = newTask.id;
+          state.targetMinutes = mins;
+          state.remainingSeconds = mins * 60;
+        }
+        e.target.reset();
+        document.getElementById('qMins').value = 25;
+        saveState();
+        renderAll();
+        showToast(state.lang === 'ur' ? 'نیا کام شامل کر دیا گیا!' : 'Task added to schedule!');
+      });
+
+      // All Tasks Filters
+      ['filterSearch', 'filterStatus', 'filterCategory', 'filterDay'].forEach(id => {
+        const el = document.getElementById(id);
+        el.addEventListener(id === 'filterSearch' ? 'input' : 'change', renderAllTasksTable);
+      });
+
+      async function saveFileCap(name, blob, okMsg) {
+        try {
+          const d = window.claude && claude.use ? await claude.use('downloads') : null;
+          if (!d) throw 0;
+          await d.save({ filename: name, data: blob });
+          showToast(okMsg);
+        } catch (e) {
+          showToast(state.lang === 'ur' ? 'فائل محفوظ نہیں ہو سکی۔' : 'Could not save the file here.');
+        }
+      }
+      // Export CSV
+      document.getElementById('exportCsvBtn').addEventListener('click', () => {
+        const headers = ['ID,Day,Date,Title,Category,Priority,Minutes,Completed'];
+        const lines = state.tasks.map(item =>
+          `${item.id},${item.day},${item.date},"${item.title.replace(/"/g, '""')}",${item.category},${item.priority},${item.minutes},${item.completed}`
+        );
+        const blob = new Blob([headers.concat(lines).join('\n')], { type: 'text/csv;charset=utf-8;' });
+        saveFileCap('rahbar-student-schedule.csv', blob, state.lang === 'ur' ? 'CSV فائل برآمد ہو گئی!' : 'CSV exported!');
+      });
+
+      // Weekly Target Form
+      document.getElementById('weeklyTargetForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const cat = document.getElementById('tCategory').value;
+        const count = Number(document.getElementById('tCount').value);
+        if (cat && count > 0) {
+          state.weeklyTargets[cat] = count;
+          e.target.reset();
+          saveState();
+          renderGoalsAndFatherDuty();
+          showToast(state.lang === 'ur' ? 'ہفتہ وار ہدف محفوظ ہو گیا!' : 'Weekly target saved!');
+        }
+      });
+
+      // Father's Business / Farm Duty Log Form
+      document.getElementById('fatherLogForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const note = document.getElementById('dutyNoteInput').value.trim();
+        if (!note) return;
+        state.fatherDutyLogs.push({
+          id: 'fd-' + Date.now(),
+          type: document.getElementById('dutyTypeSelect').value,
+          note,
+          date: new Date().toISOString().split('T')[0]
+        });
+        state.xp = (state.xp || 0) + 30;
+        e.target.reset();
+        saveState();
+        renderAll();
+        showToast(state.lang === 'ur' ? 'والد صاحب کے ساتھ خدمت کی حاضری درج ہو گئی! +30 XP' : "Father's duty session logged! +30 XP");
+      });
+
+      // Edit Task Modal Submit & Close
+      document.getElementById('editTaskForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const id = document.getElementById('editTaskId').value;
+        const task = state.tasks.find(item => item.id === id);
+        if (!task) return;
+        task.title = document.getElementById('editTaskTitle').value.trim();
+        task.category = document.getElementById('editTaskCategory').value;
+        task.priority = document.getElementById('editTaskPriority').value;
+        task.day = document.getElementById('editTaskDay').value;
+        task.minutes = Number(document.getElementById('editTaskMins').value) || 25;
+        document.getElementById('editTaskModal').classList.remove('open');
+        saveState();
+        renderAll();
+        showToast(state.lang === 'ur' ? 'تبدیلیاں محفوظ ہو گئیں!' : 'Task updated!');
+      });
+
+      document.getElementById('closeEditModalBtn').addEventListener('click', () => {
+        document.getElementById('editTaskModal').classList.remove('open');
+      });
+      document.getElementById('cancelEditBtn').addEventListener('click', () => {
+        document.getElementById('editTaskModal').classList.remove('open');
+      });
+
+      // Settings: Semester, Custom Category, Backup/Restore JSON, Reset Demo
+      document.getElementById('semesterSelect').addEventListener('input', e => {
+        state.semester = e.target.value;
+        saveState();
+        applyLanguageAndTheme();
+      });
+
+      document.getElementById('customCatForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const en = document.getElementById('newCatEn').value.trim();
+        const ur = document.getElementById('newCatUr').value.trim();
+        if (!en || !ur) return;
+        state.categories.push({
+          id: 'cat-' + Date.now(),
+          en,
+          ur,
+          color: '#0d9488',
+          custom: true
+        });
+        e.target.reset();
+        saveState();
+        renderAll();
+        showToast(state.lang === 'ur' ? 'نیا زمرہ شامل ہو گیا!' : 'Custom category added!');
+      });
+
+      document.getElementById('backupJsonBtn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        saveFileCap('rahbar-student-backup.json', blob, state.lang === 'ur' ? 'بیک اپ فائل ڈاؤن لوڈ ہو گئی!' : 'JSON backup downloaded!');
+      });
+
+      document.getElementById('restoreJsonInput').addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            if (!Array.isArray(parsed.tasks)) throw new Error('Invalid');
+            state = { ...createDefaultState(), ...parsed };
+            saveState();
+            renderAll();
+            showToast(state.lang === 'ur' ? 'ڈیٹا بحال ہو گیا!' : 'Backup restored!');
+          } catch (err) {
+            showToast(state.lang === 'ur' ? 'فائل درست نہیں ہے۔' : 'Invalid JSON file.');
+          } finally {
+            e.target.value = '';
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      document.getElementById('resetDemoBtn').addEventListener('click', () => {
+        pauseTimer();
+        AudioStudio.stop();
+        const lang = state.lang;
+        const theme = state.theme;
+        state = createDefaultState();
+        state.lang = lang;
+        state.theme = theme;
+        saveState();
+        renderAll();
+        showToast(state.lang === 'ur' ? 'نمونہ ڈیٹا بحال ہو گیا!' : 'Demo data restored!');
+      });
+
+
+      /* ==================== ENGAGEMENT LAYER (rank, streak, salah tracker, confetti, mobile nav) ==================== */
+      Object.assign(I18N.en, {
+        salahTitle: 'Today\'s Salah', salahSub: 'Tap each prayer when offered — +5 XP each',
+        pFajr: 'Fajr', pZuhr: 'Zuhr', pAsr: 'Asr', pMaghrib: 'Maghrib', pIsha: 'Isha',
+        rank0: 'Beginner', rank1: 'Seeker', rank2: 'Achiever', rank3: 'Master', rank4: 'Rahbar Sage',
+        streakLbl: 'day streak', xpToNext: '{n} XP to {r}', topRank: 'Top rank reached!',
+        rankUp: 'Rank up: {r}!', navDash: 'Home', navTask: 'Tasks', navGoal: 'Goals', navAna: 'Insights', navSet: 'Settings',
+        tipTitle: 'Quick tip', tip1: 'Do the hardest study task first, right after Fajr.', tip2: 'A 25-minute focus session + 5-minute break beats 3 hours of scrolling.', tip3: 'Plan tomorrow tonight: 3 tasks, no more.', tip4: 'Two father-duty days fixed each week make the rest of your week calm.'
+      });
+      Object.assign(I18N.ur, {
+        salahTitle: 'آج کی نمازیں', salahSub: 'ادا کرنے پر ہر نماز کو دبائیں — ہر ایک پر +5 پوائنٹس',
+        pFajr: 'فجر', pZuhr: 'ظہر', pAsr: 'عصر', pMaghrib: 'مغرب', pIsha: 'عشاء',
+        rank0: 'مبتدی', rank1: 'طالبِ علم', rank2: 'کامیاب', rank3: 'ماہر', rank4: 'رہبر استاد',
+        streakLbl: 'دن مسلسل', xpToNext: '{r} تک {n} پوائنٹس باقی', topRank: 'سب سے اونچا درجہ حاصل!',
+        rankUp: 'نیا درجہ: {r}!', navDash: 'ہوم', navTask: 'کام', navGoal: 'اہداف', navAna: 'جائزہ', navSet: 'ترتیبات',
+        tipTitle: 'مفید مشورہ', tip1: 'سب سے مشکل پڑھائی کا کام فجر کے فوراً بعد کریں۔', tip2: '25 منٹ فوکس اور 5 منٹ وقفہ، 3 گھنٹے موبائل چلانے سے بہتر ہے۔', tip3: 'کل کا منصوبہ آج رات بنائیں: صرف 3 کام۔', tip4: 'ہفتے میں والد کے ساتھ دو دن طے ہوں تو باقی ہفتہ پرسکون رہتا ہے۔'
+      });
+      const RANK_XP = [0, 150, 400, 900, 2000];
+      function tk() { return new Date().toISOString().split('T')[0]; }
+      function markDay() { state.days = state.days || {}; state.days[tk()] = 1; }
+      function rankOf(xp) { let r = 0; RANK_XP.forEach((v, i) => { if (xp >= v) r = i; }); return r; }
+      function streakNow() {
+        const d = new Date(); const days = state.days || {}; let n = 0;
+        const k = x => x.toISOString().split('T')[0];
+        if (!days[k(d)]) d.setDate(d.getDate() - 1);
+        while (days[k(d)]) { n++; d.setDate(d.getDate() - 1); }
+        return n;
+      }
+      function buzz(n) { try { navigator.vibrate && navigator.vibrate(n); } catch (e) {} }
+      function confetti(n) {
+        if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const cols = ['#f59e0b', '#14b8a6', '#0284c7', '#e11d48', '#7c3aed', '#fde68a'];
+        for (let i = 0; i < n; i++) {
+          const e = document.createElement('i'); e.className = 'cf';
+          e.style.left = Math.random() * 100 + 'vw'; e.style.background = cols[i % 6];
+          e.style.animationDelay = Math.random() * .4 + 's'; e.style.animationDuration = (1.3 + Math.random()) + 's';
+          document.body.appendChild(e); setTimeout(() => e.remove(), 3000);
+        }
+      }
+      let lastRank = rankOf(state.xp || 0);
+      const PR_KEYS = ['pFajr', 'pZuhr', 'pAsr', 'pMaghrib', 'pIsha'];
+      function renderEngage() {
+        const xp = state.xp || 0, r = rankOf(xp);
+        if (r > lastRank) { lastRank = r; setTimeout(() => { showToast(t('rankUp').replace('{r}', t('rank' + r))); confetti(50); }, 50); }
+        lastRank = Math.max(lastRank, r);
+        const nx = RANK_XP[r + 1];
+        const pill = document.getElementById('rankPill');
+        if (pill) {
+          pill.innerHTML = '★ ' + esc(t('rank' + r)) + ' · <span class="num">🔥 ' + streakNow() + '</span> ' + esc(t('streakLbl'));
+          pill.title = nx ? t('xpToNext').replace('{n}', nx - xp).replace('{r}', t('rank' + (r + 1))) : t('topRank');
+        }
+        const bar = document.getElementById('rankBar');
+        if (bar) bar.style.width = (nx ? Math.round((xp - RANK_XP[r]) / (nx - RANK_XP[r]) * 100) : 100) + '%';
+        const rt = document.getElementById('rankText');
+        if (rt) rt.textContent = nx ? t('xpToNext').replace('{n}', nx - xp).replace('{r}', t('rank' + (r + 1))) : t('topRank');
+        const box = document.getElementById('salahRow');
+        if (box) {
+          state.prayers = state.prayers || {};
+          const P = state.prayers[tk()] || [0, 0, 0, 0, 0];
+          box.innerHTML = PR_KEYS.map((k, i) => '<button type="button" class="pbtn' + (P[i] ? ' on' : '') + '" data-p="' + i + '"><span>' + (P[i] ? '✓' : '○') + '</span>' + esc(t(k)) + '</button>').join('');
+        }
+        const tip = document.getElementById('tipText');
+        if (tip) tip.textContent = t('tip' + (1 + (new Date().getDate() % 4)));
+      }
+      document.addEventListener('click', e => {
+        const b = e.target.closest('.pbtn'); if (!b) return;
+        state.prayers = state.prayers || {};
+        const P = state.prayers[tk()] || (state.prayers[tk()] = [0, 0, 0, 0, 0]); const i = +b.dataset.p;
+        P[i] = P[i] ? 0 : 1;
+        if (P[i]) { state.xp = (state.xp || 0) + 5; markDay(); buzz(10); if (P.every(Boolean)) { confetti(40); } } else state.xp = Math.max(0, (state.xp || 0) - 5);
+        saveState(); renderAll();
+      });
+
+      Object.assign(I18N.en, {
+        tilePending:'Pending', tileFocus:'Focus time', tileXp:'XP points', tileStreak:'Day streak',
+        hubDutyTitle:"Father's business / farm — this week", guideTitle:'How to use this app (30 seconds)',
+        guide1:'<b>Plan:</b> add tasks below — pick a category and a day.', guide2:'<b>Do:</b> press Focus on a task, finish it, then tick it done.',
+        guide3:'<b>Grow:</b> tick your prayers, keep your streak, earn XP and ranks.', guide4:'<b>Review:</b> open Insights each week to see your balance.',
+        gMorning:'Good morning', gAfternoon:'Good afternoon', gEvening:'Good evening',
+        sumNone:'No tasks planned for today — add one below.', sumLine:'{a} of {b} tasks done today', nextUp:'NEXT UP', allDone:'All done for today — well done! 🎉',
+        bFocus:'Focus', bDone:'Done', dutyToday:'Today is a duty day — help your father and log it in Settings → Goals & father duty.', dutyNext:'Next duty day: {d}. Monthly logs: {n} / 8', dutyNone:'No duty days chosen yet — pick 2 in Settings → Goals & father duty.'
+      });
+      Object.assign(I18N.ur, {
+        tilePending:'باقی کام', tileFocus:'فوکس وقت', tileXp:'پوائنٹس', tileStreak:'دن مسلسل',
+        hubDutyTitle:'والد کا کاروبار / کھیت — اس ہفتے', guideTitle:'ایپ استعمال کرنے کا طریقہ (30 سیکنڈ)',
+        guide1:'<b>منصوبہ:</b> نیچے کام شامل کریں — زمرہ اور دن چنیں۔', guide2:'<b>عمل:</b> کام پر «فوکس» دبائیں، مکمل کریں، پھر ٹک لگائیں۔',
+        guide3:'<b>ترقی:</b> نمازیں ٹک کریں، تسلسل برقرار رکھیں، پوائنٹس اور درجے حاصل کریں۔', guide4:'<b>جائزہ:</b> ہر ہفتے «جائزہ» کھول کر اپنا توازن دیکھیں۔',
+        gMorning:'صبح بخیر', gAfternoon:'سہ پہر بخیر', gEvening:'شام بخیر',
+        sumNone:'آج کے لیے کوئی کام نہیں — نیچے سے شامل کریں۔', sumLine:'آج {b} میں سے {a} کام مکمل', nextUp:'اگلا کام', allDone:'آج کے سب کام مکمل — شاباش! 🎉',
+        bFocus:'فوکس', bDone:'مکمل', dutyToday:'آج ڈیوٹی کا دن ہے — والد کی مدد کریں اور ترتیبات ← اہداف و والد کی ڈیوٹی میں درج کریں۔', dutyNext:'اگلا ڈیوٹی دن: {d}۔ اس ماہ حاضریاں: {n} / 8', dutyNone:'ابھی ڈیوٹی کے دن منتخب نہیں — ترتیبات ← اہداف و والد کی ڈیوٹی میں 2 دن چنیں۔'
+      });
+      function renderHub() {
+        const el = id => document.getElementById(id); if (!el('hubHero')) return;
+        const now = new Date(), h = now.getHours();
+        const wd = now.toLocaleDateString('en-US', { weekday: 'long' });
+        const g = h < 12 ? 'gMorning' : h < 17 ? 'gAfternoon' : 'gEvening';
+        el('hubHello').textContent = t(g);
+        el('hubDate').textContent = now.toLocaleDateString(state.lang === 'ur' ? 'ur-PK' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long' }) + (state.semester ? ' · ' + state.semester : '');
+        const today = state.tasks.filter(x => x.day === wd), dn = today.filter(x => x.completed).length, pct = today.length ? Math.round(dn / today.length * 100) : 0;
+        el('hubPct').textContent = pct + '%'; el('hubArc').style.strokeDashoffset = 263.89 * (1 - pct / 100);
+        el('hubSum').textContent = today.length ? t('sumLine').replace('{a}', dn).replace('{b}', today.length) : t('sumNone');
+        const nx = today.find(x => !x.completed) || state.tasks.find(x => !x.completed);
+        const nb = el('hubNext');
+        if (nx) {
+          nb.innerHTML = '<div class="nt"><small>' + esc(t('nextUp')) + '</small><b>' + esc(maskText(nx.title)) + '</b></div><button class="nb1" data-hf="' + esc(nx.id) + '">▶ ' + esc(t('bFocus')) + '</button><button class="nb2" data-hd="' + esc(nx.id) + '">✓ ' + esc(t('bDone')) + '</button>';
+        } else nb.innerHTML = '<div class="nt"><b>' + esc(t('allDone')) + '</b></div>';
+        const pend = state.tasks.filter(x => !x.completed).length;
+        el('tPend').textContent = pend; el('tFocus').textContent = (state.focusMinutesTotal || 0) + 'm'; el('tXp').textContent = state.xp || 0; el('tStreak').textContent = streakNow();
+        const duty = state.fatherDutyDays || [];
+        el('hubDays').innerHTML = WEEK_DAYS.map(d => '<div class="dchip' + (duty.includes(d.id) ? ' duty' : '') + (d.id === wd ? ' today' : '') + '">' + esc((state.lang === 'ur' ? d.ur : d.en).slice(0, state.lang === 'ur' ? 8 : 3)) + (duty.includes(d.id) ? '<br>🌾' : '') + '</div>').join('');
+        let txt;
+        if (!duty.length) txt = t('dutyNone');
+        else if (duty.includes(wd)) txt = t('dutyToday');
+        else { let k = 1, nm = duty[0]; const order = WEEK_DAYS.map(d => d.id), i0 = order.indexOf(wd); for (; k < 7; k++) { const c = order[(i0 + k) % 7]; if (duty.includes(c)) { nm = c; break; } } const o = WEEK_DAYS.find(d => d.id === nm); txt = t('dutyNext').replace('{d}', state.lang === 'ur' ? o.ur : o.en).replace('{n}', state.fatherDutyLogs.length); }
+        el('hubDutyTxt').textContent = txt;
+      }
+      document.addEventListener('click', e => {
+        const f = e.target.closest('[data-hf]'), d = e.target.closest('[data-hd]');
+        if (f) { startFocusOnTask(f.dataset.hf); }
+        if (d) { window.toggleTask(d.dataset.hd); }
+      });
+      const _renderAll0 = renderAll;
+      renderAll = function () { _renderAll0(); renderHub(); };
+      // nav icons for mobile bottom bar
+      const NAVI = { dashboard: ['🏠', 'navDash'], tasks: ['📋', 'navTask'], goals: ['🎯', 'navGoal'], analytics: ['📊', 'navAna'], settings: ['⚙️', 'navSet'] };
+      const _applyLT = applyLanguageAndTheme;
+      applyLanguageAndTheme = function () {
+        _applyLT();
+        document.querySelectorAll('.nav-btn').forEach(b => {
+          const m = NAVI[b.getAttribute('data-tab')]; if (!m) return;
+          b.innerHTML = '<span class="ni">' + m[0] + '</span><span class="nl">' + esc(t(b.getAttribute('data-tab') === 'dashboard' ? 'navDash' : m[1])) + '</span>';
+        });
+      };
+      // account storage (private per-user) with device fallback
+      (async function initStore() {
+        try {
+          if (!window.claude || !claude.use) return;
+          const db = await claude.use('db'), user = await claude.use('user');
+          if (!db || !user) return;
+          const id = await user.id(); if (!id) return;
+          const ref = db.doc('data/users/' + id + '/state'); DBREF = ref;
+          const snap = await ref.get();
+          if (snap.exists) {
+            const r = JSON.parse(snap.data().j);
+            if ((r.u || 0) > (state.u || 0)) { state = Object.assign(createDefaultState(), r); try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} renderAll(); }
+            else if ((r.u || 0) < (state.u || 0)) ref.set({ j: JSON.stringify(state) }).catch(() => {});
+          } else if (state.u) ref.set({ j: JSON.stringify(state) }).catch(() => {});
+        } catch (e) { DBREF = null; }
+      })();
+
+
+      /* ==================== COMPLETION: v4 (repeat, daily log, reminders, welcome, Urdu data) ==================== */
+      Object.assign(I18N.en, {
+        repNone:'Does not repeat', repDaily:'Repeat every day', repWeekly:'Repeat every week', moreOpts:'More options', lessOpts:'Fewer options',
+        autoCat:'Category: auto-detect', remTitle:'Reminders', weekTitle:'Last 7 days — tasks completed',
+        breakTime:'BREAK TIME', breakOver:'Break over — ready for the next session?', sessDone:'Session complete! Enjoy a 5-minute break.',
+        r1:'{n} task(s) still pending today.', r2:'{n} prayer(s) not ticked yet today.', r3:'Today is a duty day — help your father and log it.', r4:'Your {n}-day streak is at risk — complete one thing today!', r5:'You are all set for today. Well done!',
+        welTitle:'Welcome to Rahbar', welSub:'Your study, salah, health, home and family-duty planner.', welName:'Your name (optional)', welSample:'Start with a sample plan', welEmpty:'Start with an empty plan', nameLbl:'Your name', repTag:'repeats {r}', every_day:'daily', every_week:'weekly'
+      });
+      Object.assign(I18N.ur, {
+        repNone:'دہرایا نہ جائے', repDaily:'روزانہ دہرائیں', repWeekly:'ہر ہفتے دہرائیں', moreOpts:'مزید اختیارات', lessOpts:'کم اختیارات',
+        autoCat:'زمرہ: خود پہچانیں', remTitle:'یاد دہانیاں', weekTitle:'پچھلے 7 دن — مکمل کام',
+        breakTime:'وقفے کا وقت', breakOver:'وقفہ ختم — اگلے سیشن کے لیے تیار؟', sessDone:'سیشن مکمل! 5 منٹ کا وقفہ کریں۔',
+        r1:'آج {n} کام ابھی باقی ہیں۔', r2:'آج {n} نمازیں ابھی ٹک نہیں ہوئیں۔', r3:'آج ڈیوٹی کا دن ہے — والد کی مدد کریں اور درج کریں۔', r4:'آپ کا {n} دن کا تسلسل خطرے میں ہے — آج ایک کام مکمل کریں!', r5:'آج کے لیے سب ٹھیک ہے۔ شاباش!',
+        welTitle:'رہبر میں خوش آمدید', welSub:'پڑھائی، نماز، صحت، گھر اور والد کی خدمت کا منصوبہ ساز۔', welName:'آپ کا نام (اختیاری)', welSample:'نمونہ منصوبے کے ساتھ شروع کریں', welEmpty:'خالی منصوبے سے شروع کریں', nameLbl:'آپ کا نام', repTag:'{r} دہرائیں', every_day:'روزانہ', every_week:'ہفتہ وار'
+      });
+      const UR_DATA = {
+        'Complete Data Structures Lab Assignment & Quiz Prep':'ڈیٹا اسٹرکچرز لیب اسائنمنٹ اور کوئز کی تیاری',
+        "Fajr & Zuhr Jama'ah + 1 Ruku Quran Tilawat":'فجر و ظہر باجماعت + قرآن کا ایک رکوع تلاوت',
+        '30-Min Evening Walk, Stretching & Hydration':'30 منٹ شام کی سیر، ورزش اور پانی',
+        'Assist Father at Business / Agricultural Farm (Day 1 of 2)':'والد کے ساتھ کاروبار / کھیت میں مدد (دن 1 از 2)',
+        'Home Grocery & Monthly Utility Bill Run':'گھر کا سودا اور ماہانہ بلوں کی ادائیگی',
+        'Python & FinTech Portfolio Project Practice':'پائتھن اور فن ٹیک پورٹ فولیو پراجیکٹ کی مشق',
+        'Shop stock & ledger check with Father':'والد کے ساتھ دکان کا اسٹاک اور کھاتہ جانچنا',
+        'Morning field inspection & irrigation support':'صبح کھیت کا معائنہ اور آبپاشی میں مدد'
+      };
+      const _mask0 = maskText;
+      maskText = function (str) { const v = _mask0(str); return (state.lang === 'ur' && UR_DATA[str] && v === str) ? UR_DATA[str] : v; };
+      function logDay(k, n) {
+        state.log = state.log || {}; const L = state.log[tk()] || (state.log[tk()] = { done: 0, focus: 0, sess: 0 });
+        L[k] = Math.max(0, (L[k] || 0) + n);
+      }
+      function wkdayName(d) { return d.toLocaleDateString('en-US', { weekday: 'long' }); }
+      function rollover() {
+        const today = tk(); let ch = false;
+        state.tasks.forEach(x => {
+          if (!x.repeat || x.repeat === 'none' || !x.completed) return;
+          const dd = x.doneDate || '';
+          if (x.repeat === 'daily' && dd < today) { x.completed = false; ch = true; }
+          if (x.repeat === 'weekly') {
+            const d = new Date(); for (let i = 0; i < 7 && wkdayName(d) !== x.day; i++) d.setDate(d.getDate() - 1);
+            if (dd < d.toISOString().split('T')[0]) { x.completed = false; ch = true; }
+          }
+        });
+        if (ch) saveState();
+      }
+      const _toggle0 = window.toggleTask;
+      window.toggleTask = function (id) {
+        const x = state.tasks.find(a => a.id === id); if (!x) return;
+        const was = x.completed; _toggle0(id);
+        if (x.completed && !was) { x.doneDate = tk(); logDay('done', 1); } else if (!x.completed && was) { logDay('done', -1); x.doneDate = null; }
+        saveState(); renderAll();
+      };
+      const _openEdit0 = window.openEditTask;
+      window.openEditTask = function (id) { _openEdit0(id); const x = state.tasks.find(a => a.id === id); const r = document.getElementById('editTaskRepeat'); if (x && r) r.value = x.repeat || 'none'; };
+      // capture-phase hooks so the original handlers keep working
+      let pendRep = 'none', pendEditId = null, pendEditRep = 'none';
+      const GUESS = [[/quran|namaz|salah|prayer|fajr|zuhr|asr|maghrib|isha|dua|zikr|نماز|قرآن|تلاوت|دعا|ذکر/i, 'deen'], [/gym|walk|run|exercise|water|sleep|doctor|yoga|ورزش|صحت|سیر|دوا|پانی|نیند/i, 'health'], [/shop|farm|father|abu|dukan|crop|کھیت|دکان|والد|ابو|کاروبار|فصل/i, 'father_duty'], [/clean|cook|laundry|grocer|house|home|kitchen|گھر|صفائی|کھانا|برتن|سودا/i, 'home'], [/assign|exam|study|lecture|quiz|read|lab|notes|thesis|class|پڑھ|امتحان|اسائنمنٹ|لیکچر|نوٹس|کلاس/i, 'education'], [/freelanc|client|project|python|skill|code|job|portfolio|ورک|پروجیکٹ|کلائنٹ/i, 'work']];
+      function guessCat(v) { for (const g of GUESS) if (g[0].test(v)) return g[1]; return 'education'; }
+      const qf = document.getElementById('quickTaskForm');
+      qf.addEventListener('submit', () => {
+        pendRep = document.getElementById('qRepeat').value;
+        const c = document.getElementById('qCategory');
+        if (c.value === 'auto') c.value = guessCat(document.getElementById('qTitle').value);
+      }, true);
+      qf.addEventListener('submit', () => { if (state.tasks[0] && state.tasks[0].id.startsWith('rb-')) { state.tasks[0].repeat = pendRep; saveState(); renderAll(); } });
+      const ef = document.getElementById('editTaskForm');
+      ef.addEventListener('submit', () => { pendEditId = document.getElementById('editTaskId').value; pendEditRep = document.getElementById('editTaskRepeat').value; }, true);
+      ef.addEventListener('submit', () => { const x = state.tasks.find(a => a.id === pendEditId); if (x) { x.repeat = pendEditRep; saveState(); renderAll(); } });
+      // simplify quick-add: priority/day/minutes/repeat behind "More options"; category auto
+      ['qPriority', 'qDay', 'qMins', 'qRepeat'].forEach(id => document.getElementById(id).classList.add('qm'));
+      const moreBtn = document.createElement('button'); moreBtn.type = 'button'; moreBtn.className = 'more-btn'; moreBtn.id = 'moreBtn';
+      qf.appendChild(moreBtn);
+      moreBtn.addEventListener('click', () => { qf.classList.toggle('open-more'); moreBtn.textContent = qf.classList.contains('open-more') ? t('lessOpts') : t('moreOpts'); });
+      const _pop0 = populateSelects;
+      populateSelects = function () {
+        const cv = document.getElementById('qCategory').value, dv = document.getElementById('qDay').value;
+        _pop0();
+        const c = document.getElementById('qCategory');
+        c.insertAdjacentHTML('afterbegin', '<option value="auto">' + esc(t('autoCat')) + '</option>');
+        c.value = (cv && [...c.options].some(o => o.value === cv)) ? cv : 'auto';
+        const d = document.getElementById('qDay'); d.value = (dv && [...d.options].some(o => o.value === dv)) ? dv : wkdayName(new Date());
+        moreBtn.textContent = qf.classList.contains('open-more') ? t('lessOpts') : t('moreOpts');
+      };
+      // reminders, week chart
+      function renderRem() {
+        const box = document.getElementById('hubRemList'); if (!box) return;
+        const wd = wkdayName(new Date()), todayT = state.tasks.filter(x => x.day === wd && !x.completed).length;
+        const P = (state.prayers || {})[tk()] || [0, 0, 0, 0, 0], left = P.filter(v => !v).length, h = new Date().getHours(), out = [];
+        if (todayT) out.push(['📋', t('r1').replace('{n}', todayT)]);
+        if (left && h >= 5) out.push(['🕌', t('r2').replace('{n}', left)]);
+        if ((state.fatherDutyDays || []).includes(wd)) out.push(['🌾', t('r3')]);
+        const sk = streakNow(); if (sk > 0 && !(state.days || {})[tk()] && h >= 17) out.push(['🔥', t('r4').replace('{n}', sk)]);
+        if (!out.length) out.push(['✅', t('r5')]);
+        box.innerHTML = out.map(o => '<div class="rem"><span>' + o[0] + '</span><span>' + esc(o[1]) + '</span></div>').join('');
+      }
+      function renderWeek() {
+        const box = document.getElementById('weekChart'); if (!box) return;
+        const rows = []; let mx = 1;
+        for (let i = 6; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); const k = d.toISOString().split('T')[0], L = (state.log || {})[k] || { done: 0 }; mx = Math.max(mx, L.done); rows.push([d, L.done, i === 0]); }
+        box.innerHTML = rows.map(r => '<div class="' + (r[2] ? 'td' : '') + '"><span class="num">' + r[1] + '</span><i style="height:' + Math.max(4, r[1] / mx * 90) + 'px"></i>' + esc(r[0].toLocaleDateString(state.lang === 'ur' ? 'ur-PK' : 'en-US', { weekday: 'short' })) + '</div>').join('');
+      }
+      const _renderAll1 = renderAll;
+      renderAll = function () { _renderAll1(); renderRem(); renderWeek(); };
+      // name field in settings + hello
+      const prof = document.getElementById('semesterSelect').parentElement;
+      const nin = document.createElement('input'); nin.className = 'input'; nin.id = 'nameInput'; nin.maxLength = 30;
+      prof.insertBefore(nin, prof.firstChild);
+      nin.addEventListener('input', () => { state.name = nin.value; saveState(); renderHub(); });
+      const _applyLT2 = applyLanguageAndTheme;
+      applyLanguageAndTheme = function () { _applyLT2(); nin.placeholder = t('nameLbl'); if (document.activeElement !== nin) nin.value = state.name || ''; };
+      const _hub0 = renderHub;
+      renderHub = function () { _hub0(); const hh = document.getElementById('hubHello'); if (hh && state.name) hh.textContent = t(new Date().getHours() < 12 ? 'gMorning' : new Date().getHours() < 17 ? 'gAfternoon' : 'gEvening') + '، ' + state.name; };
+      // repeat tag in task list
+      const _title0 = maskText;
+      // welcome
+      function welcome() {
+        const o = document.createElement('div'); o.className = 'wel';
+        o.innerHTML = '<div class="box" role="dialog" aria-modal="true"><div style="font-size:2.4rem">📘</div><h2>' + esc(t('welTitle')) + '</h2><p class="card-sub">' + esc(t('welSub')) + '</p><input class="input" id="welName" maxlength="30" placeholder="' + esc(t('welName')) + '"><button class="btn btn-primary" id="welSample">' + esc(t('welSample')) + '</button><button class="btn" id="welEmpty">' + esc(t('welEmpty')) + '</button><button class="btn" id="welLang" style="min-height:40px">English | اردو</button></div>';
+        document.body.appendChild(o);
+        const fin = empty => {
+          state.name = document.getElementById('welName').value.trim(); state.welcomed = true;
+          if (empty) { state.tasks = []; state.fatherDutyLogs = []; state.xp = 0; state.focusMinutesTotal = 0; state.activeTaskId = null; state.remainingSeconds = (state.targetMinutes || 25) * 60; }
+          saveState(); o.remove(); renderAll();
+        };
+        document.getElementById('welSample').onclick = () => fin(false);
+        document.getElementById('welEmpty').onclick = () => fin(true);
+        document.getElementById('welLang').onclick = () => { state.lang = state.lang === 'en' ? 'ur' : 'en'; const n = document.getElementById('welName').value; applyLanguageAndTheme(); o.remove(); welcome(); document.getElementById('welName').value = n; };
+      }
+
+      /* ---- optional device notifications (only while the app is open) ---- */
+      Object.assign(I18N.en, { notifOn: 'Notifications: ON', notifOff: 'Enable notifications', notifNA: 'Notifications are not available here', notifSess: 'Focus session finished — take a break.', notifRem: 'Reminder: {n} task(s) and {p} prayer(s) still open today.' });
+      Object.assign(I18N.ur, { notifOn: 'اطلاعات: چالو', notifOff: 'اطلاعات چالو کریں', notifNA: 'یہاں اطلاعات دستیاب نہیں', notifSess: 'فوکس سیشن مکمل — وقفہ کریں۔', notifRem: 'یاد دہانی: آج {n} کام اور {p} نمازیں باقی ہیں۔' });
+      function notify(msg) { try { if (state.notify && 'Notification' in window && Notification.permission === 'granted') new Notification(t('app') === 'app' ? 'Rahbar' : 'Rahbar', { body: msg }); } catch (e) {} }
+      const nb = document.createElement('button'); nb.type = 'button'; nb.className = 'btn'; nb.id = 'notifBtn';
+      prof.appendChild(nb);
+      function paintNotif() { nb.textContent = state.notify ? t('notifOn') : t('notifOff'); }
+      nb.addEventListener('click', async () => {
+        try {
+          if (!('Notification' in window)) { showToast(t('notifNA')); return; }
+          if (state.notify) { state.notify = false; saveState(); paintNotif(); return; }
+          const r = Notification.permission === 'granted' ? 'granted' : await Notification.requestPermission();
+          if (r === 'granted') { state.notify = true; saveState(); paintNotif(); notify(t('notifOn')); } else showToast(t('notifNA'));
+        } catch (e) { showToast(t('notifNA')); }
+      });
+      const _applyLT3 = applyLanguageAndTheme;
+      applyLanguageAndTheme = function () { _applyLT3(); paintNotif(); };
+      setInterval(() => {
+        if (!state.notify || !document.hidden) return;
+        const wd = wkdayName(new Date()), n = state.tasks.filter(x => x.day === wd && !x.completed).length, P = (state.prayers || {})[tk()] || [0, 0, 0, 0, 0], p = P.filter(v => !v).length;
+        if ((n || p) && new Date().getHours() >= 8) notify(t('notifRem').replace('{n}', n).replace('{p}', p));
+      }, 3 * 60 * 60 * 1000);
+
+      /* ==================== v5: review fixes ==================== */
+      Object.assign(I18N.en, { coreTag:'Core', dueLbl:'Due date', delDone:'Task deleted.', undo:'Undo', tapAgain:'Tap again to confirm', guideAgain:'Show quick guide again', ptTitle:'Prayer times (edit to match your city)', ptNote:'Times are approximate defaults for Pakistan — adjust them for your city.', nextPrayer:'Next prayer: {p} at {t}', latePrayer:'{p} time has passed and is not ticked yet.', overdue:'{n} task(s) are past their due date.', hideMenu:'Hide details', ptAria:'Prayer time' });
+      Object.assign(I18N.ur, { coreTag:'بنیادی', dueLbl:'آخری تاریخ', delDone:'کام حذف ہو گیا۔', undo:'واپس', tapAgain:'تصدیق کے لیے دوبارہ دبائیں', guideAgain:'مختصر گائیڈ دوبارہ دکھائیں', ptTitle:'نماز کے اوقات (اپنے شہر کے مطابق بدلیں)', ptNote:'اوقات پاکستان کے لیے تقریبی ہیں — اپنے شہر کے مطابق درست کریں۔', nextPrayer:'اگلی نماز: {p} — {t}', latePrayer:'{p} کا وقت گزر چکا ہے اور ٹک نہیں ہوئی۔', overdue:'{n} کام آخری تاریخ سے آگے نکل گئے۔', hideMenu:'تفصیل چھپائیں', ptAria:'نماز کا وقت' });
+      // semester label in Urdu
+      function semLabel(v) { if (state.lang !== 'ur') return v; const m = /^BS Semester (\d)$/.exec(v); return m ? 'بی ایس سمسٹر ' + m[1] : (v === 'MS / MPhil Research' ? 'ایم ایس / ایم فل ریسرچ' : v); }
+      // --- reorder Home: hero, tiles, timer, salah, quick add, reminders, duty, guide ---
+      (function () {
+        const tiles = document.querySelector('#tab-dashboard .tiles'); if (!tiles) return;
+        const order = [document.querySelector('#tab-dashboard .focus-banner'), document.getElementById('salahRow').closest('.card'), document.getElementById('quickTaskForm').closest('.card'), document.getElementById('hubRem'), document.getElementById('hubDuty'), document.getElementById('hubGuide')];
+        let ref = tiles; order.forEach(n => { if (n) { ref.after(n); ref = n; } });
+        order[0] && (order[0].style.marginTop = '0');
+        order[2] && (order[2].style.marginTop = '1rem');
+      })();
+      document.getElementById('hubGuide').addEventListener('toggle', e => { if (!e.target.open && !state.guideSeen) { state.guideSeen = true; saveState(); } });
+      // --- due dates, rollover of overdue, history items ---
+      let pendDue = '', pendEDue = '';
+      qf.addEventListener('submit', () => { pendDue = document.getElementById('qDue').value; }, true);
+      qf.addEventListener('submit', () => { if (state.tasks[0] && state.tasks[0].id.startsWith('rb-')) { state.tasks[0].due = pendDue; saveState(); } document.getElementById('qDue').value = ''; renderAll(); });
+      ef.addEventListener('submit', () => { pendEDue = document.getElementById('editTaskDue').value; }, true);
+      ef.addEventListener('submit', () => { const x = state.tasks.find(a => a.id === pendEditId); if (x) { x.due = pendEDue; saveState(); renderAll(); } });
+      const _openEdit1 = window.openEditTask;
+      window.openEditTask = function (id) { _openEdit1(id); const x = state.tasks.find(a => a.id === id); const d = document.getElementById('editTaskDue'); if (x && d) d.value = x.due || ''; };
+      ['qDue', 'editTaskDue'].forEach(id => document.getElementById(id) && (id === 'qDue' ? document.getElementById(id).classList.add('qm') : 0));
+      const _toggle1 = window.toggleTask;
+      window.toggleTask = function (id) {
+        const x = state.tasks.find(a => a.id === id); if (!x) return;
+        const was = x.completed; _toggle1(id);
+        const L = (state.log = state.log || {})[tk()] || (state.log[tk()] = { done: 0, focus: 0, sess: 0 });
+        if (x.completed && !was) { L.items = (L.items || []).concat([{ t: x.title, c: x.category }]).slice(-30); if (!state.guideSeen) { state.guideSeen = true; } }
+        else if (!x.completed && was && L.items) { const i = L.items.map(v => v.t).lastIndexOf(x.title); if (i >= 0) L.items.splice(i, 1); }
+        saveState(); renderAll();
+      };
+      function renderHistory() {
+        let box = document.getElementById('histList');
+        if (!box) { const w = document.getElementById('weekChart'); if (!w) return; const c = document.createElement('div'); c.className = 'card'; c.style.marginTop = '1rem'; c.innerHTML = '<div class="section-title"><span data-i18n="histTitle">Recently completed</span></div><div id="histList"></div>'; w.closest('.card').after(c); box = document.getElementById('histList'); }
+        const days = Object.keys(state.log || {}).sort().reverse(), out = [];
+        for (const d of days) for (const it of (state.log[d].items || []).slice().reverse()) { if (out.length < 12) out.push([d, it]); }
+        box.innerHTML = out.length ? out.map(o => { const cat = getCategoryObj(o[1].c); return '<div class="rem"><span class="num" style="font-size:.74rem;color:var(--muted);white-space:nowrap">' + esc(o[0].slice(5)) + '</span><span>' + esc(maskText(o[1].t)) + ' <span class="badge" style="background:' + cat.color + '18;color:' + cat.color + '">' + esc(getCategoryLabel(o[1].c)) + '</span></span></div>'; }).join('') : '<p class="card-sub">' + esc(t('histNone')) + '</p>';
+      }
+      Object.assign(I18N.en, { histTitle: 'Recently completed', histNone: 'Completed tasks will appear here.' });
+      Object.assign(I18N.ur, { histTitle: 'حال ہی میں مکمل', histNone: 'مکمل کیے ہوئے کام یہاں نظر آئیں گے۔' });
+      // --- timer survives reload ---
+      const _start1 = startTimer;
+      startTimer = function () { _start1(); if (isRunning) { state.tm = { end: endAt, brk: inBreak, prev: prevTarget, tgt: state.targetMinutes }; saveState(); } };
+      const _pause1 = pauseTimer;
+      pauseTimer = function () { _pause1(); if (state.tm) { state.tm = null; saveState(); } };
+      (function resumeTimer() {
+        const m = state.tm; if (!m) return;
+        if (m.end > Date.now()) { inBreak = !!m.brk; prevTarget = m.prev || 25; state.targetMinutes = m.tgt || state.targetMinutes; state.remainingSeconds = Math.ceil((m.end - Date.now()) / 1000); startTimer(); }
+        else { if (!m.brk) { const mins = m.tgt || 25; state.focusMinutesTotal = (state.focusMinutesTotal || 0) + mins; state.xp = (state.xp || 0) + 2 * mins + 25; logDay('focus', mins); logDay('sess', 1); markDay(); } state.tm = null; state.targetMinutes = m.brk ? (m.prev || 25) : (m.tgt || 25); state.remainingSeconds = state.targetMinutes * 60; inBreak = false; saveState(); }
+      })();
+      // --- prayer times ---
+      state.pt = Array.isArray(state.pt) && state.pt.length === 5 ? state.pt : ['05:55', '12:20', '15:20', '17:35', '18:55'];
+      const _eng0 = renderEngage;
+      renderEngage = function () {
+        _eng0();
+        document.querySelectorAll('#salahRow .pbtn').forEach((b, i) => { if (!b.querySelector('small')) b.insertAdjacentHTML('beforeend', '<small class="num">' + esc(state.pt[i]) + '</small>'); });
+      };
+      const _rem0 = renderRem;
+      renderRem = function () {
+        _rem0();
+        const box = document.getElementById('hubRemList'); if (!box) return;
+        const now = new Date(), cur = now.getHours() * 60 + now.getMinutes(), P = (state.prayers || {})[tk()] || [0, 0, 0, 0, 0], add = [];
+        const mins = v => { const a = v.split(':'); return +a[0] * 60 + +a[1]; };
+        const keys = ['pFajr', 'pZuhr', 'pAsr', 'pMaghrib', 'pIsha'];
+        let nextI = state.pt.findIndex(v => mins(v) > cur);
+        if (nextI >= 0) add.push(['🕌', t('nextPrayer').replace('{p}', t(keys[nextI])).replace('{t}', state.pt[nextI])]);
+        for (let i = 0; i < 5; i++) if (!P[i] && mins(state.pt[i]) + 45 < cur) { add.push(['⏰', t('latePrayer').replace('{p}', t(keys[i]))]); break; }
+        const od = state.tasks.filter(x => !x.completed && x.due && x.due < tk()).length; if (od) add.push(['⚠️', t('overdue').replace('{n}', od)]);
+        if (add.length) { const ok = box.querySelector('.rem span:first-child'); if (ok && ok.textContent === '✅') box.innerHTML = ''; box.insertAdjacentHTML('afterbegin', add.map(o => '<div class="rem"><span>' + o[0] + '</span><span>' + esc(o[1]) + '</span></div>').join('')); }
+      };
+      // prayer times editor in Settings
+      (function () {
+        const card = document.createElement('div'); card.className = 'card'; card.id = 'ptCard';
+        card.innerHTML = '<div class="section-title"><span data-i18n="ptTitle"></span></div><p class="card-sub" data-i18n="ptNote"></p><div class="ptimes" id="ptRow"></div><div class="row-btns" style="margin-top:.8rem"><button type="button" class="btn" id="guideAgain" data-i18n="guideAgain"></button></div>';
+        document.getElementById('customCatForm').closest('.card').after(card);
+        const keys = ['pFajr', 'pZuhr', 'pAsr', 'pMaghrib', 'pIsha'];
+        function paintPT() { document.getElementById('ptRow').innerHTML = keys.map((k, i) => '<div><label>' + esc(t(k)) + '</label><input class="input num" type="time" data-pt="' + i + '" value="' + esc(state.pt[i]) + '" aria-label="' + esc(t('ptAria') + ' ' + t(k)) + '"></div>').join(''); }
+        card.addEventListener('change', e => { const i = e.target.dataset.pt; if (i !== undefined && e.target.value) { state.pt[+i] = e.target.value; saveState(); renderAll(); } });
+        document.getElementById('guideAgain').addEventListener('click', () => { state.guideSeen = false; saveState(); renderAll(); const g = document.getElementById('hubGuide'); g.open = true; });
+        window.__paintPT = paintPT; paintPT();
+      })();
+      // guide visibility
+      const _hub1 = renderHub;
+      renderHub = function () {
+        _hub1();
+        const g = document.getElementById('hubGuide'); if (g) g.style.display = state.guideSeen ? 'none' : '';
+        const d = document.getElementById('hubDate'); if (d) void 0;
+        const today = wkdayName(new Date());
+      };
+      // today also includes tasks due today
+      // header: compact icon buttons on mobile + semester Urdu + aria labels
+      const _alt4 = applyLanguageAndTheme;
+      applyLanguageAndTheme = function () {
+        _alt4();
+        const mob = window.matchMedia('(max-width: 899px)').matches;
+        const pb = document.getElementById('privacyBtn'), tb = document.getElementById('themeBtn'), lb = document.getElementById('langBtn');
+        pb.setAttribute('aria-label', state.privacyMode ? t('showDetails') : t('togglePrivacy')); tb.setAttribute('aria-label', t('toggleTheme')); lb.setAttribute('aria-label', 'English / اردو');
+        const ur = state.lang === 'ur', dk = state.theme === 'dark', pv = state.privacyMode;
+        if (mob) {
+          pb.textContent = (pv ? '🙈 ' : '👁 ') + (ur ? (pv ? 'دکھائیں' : 'چھپائیں') : (pv ? 'Show' : 'Hide'));
+          tb.textContent = (dk ? '☀️ ' : '🌙 ') + (ur ? (dk ? 'لائٹ' : 'ڈارک') : (dk ? 'Light' : 'Dark'));
+          lb.textContent = '🌐 ' + (ur ? 'EN' : 'اردو');
+        } else {
+          pb.textContent = (pv ? '🙈 ' : '👁 ') + pb.textContent; tb.textContent = (dk ? '☀️ ' : '🌙 ') + tb.textContent; lb.textContent = '🌐 ' + lb.textContent;
+        }
+        { const hb = document.getElementById('headerSemesterBadge'); hb.textContent = state.semester || ''; hb.style.display = state.semester ? '' : 'none'; }
+        document.querySelectorAll('[data-i18n-aria]').forEach(e => e.setAttribute('aria-label', t(e.getAttribute('data-i18n-aria'))));
+        document.querySelectorAll('[data-i18n]').forEach(e => { if (e.closest('#ptCard')) e.textContent = t(e.getAttribute('data-i18n')); });
+        [['qTitle', 'phTaskTitle'], ['qCategory', 'cat'], ['qPriority', 'prio'], ['qDay', 'day'], ['qMins', 'mins'], ['qRepeat', 'rep'], ['filterStatus', 'st'], ['filterCategory', 'cat'], ['filterDay', 'day']].forEach(a => { const e = document.getElementById(a[0]); if (e && !e.getAttribute('aria-label')) e.setAttribute('aria-label', e.title || e.getAttribute('placeholder') || a[0]); });
+        if (window.__paintPT) window.__paintPT();
+      };
+      window.matchMedia('(max-width: 899px)').addEventListener('change', () => renderAll());
+      // --- undo delete + confirm reset ---
+      const _del0 = window.deleteTask;
+      window.deleteTask = function (id) {
+        const i = state.tasks.findIndex(a => a.id === id); if (i < 0) return; const snap = JSON.parse(JSON.stringify(state.tasks[i]));
+        _del0(id);
+        const old = document.querySelector('.undo'); if (old) old.remove();
+        const u = document.createElement('div'); u.className = 'undo'; u.setAttribute('role', 'status');
+        u.innerHTML = '<span>' + esc(t('delDone')) + '</span><button type="button">' + esc(t('undo')) + '</button>'; document.body.appendChild(u);
+        const tm = setTimeout(() => u.remove(), 7000);
+        u.querySelector('button').onclick = () => { clearTimeout(tm); state.tasks.splice(Math.min(i, state.tasks.length), 0, snap); saveState(); renderAll(); u.remove(); };
+      };
+      (function () {
+        const rb = document.getElementById('resetDemoBtn'); let armed = false, tm = 0, label = '';
+        rb.addEventListener('click', e => {
+          if (!armed) { e.stopImmediatePropagation(); armed = true; label = rb.textContent; rb.textContent = t('tapAgain'); tm = setTimeout(() => { armed = false; rb.textContent = label; }, 4000); }
+          else { armed = false; clearTimeout(tm); }
+        }, true);
+      })();
+      // category-aware "today" in hub counts tasks due today
+      const _hub2 = renderHub;
+      renderHub = function () {
+        _hub2();
+        const wd = wkdayName(new Date()), k = tk();
+        const today = state.tasks.filter(x => x.day === wd || x.due === k), dn = today.filter(x => x.completed).length, pct = today.length ? Math.round(dn / today.length * 100) : 0;
+        document.getElementById('hubPct').textContent = pct + '%'; document.getElementById('hubArc').style.strokeDashoffset = 263.89 * (1 - pct / 100);
+        document.getElementById('hubSum').textContent = today.length ? t('sumLine').replace('{a}', dn).replace('{b}', today.length) : t('sumNone');
+      };
+      const _renderAll2 = renderAll;
+      renderAll = function () { _renderAll2(); renderHistory(); };
+
+      /* ==================== READING SESSIONS: Seerah, character & manners ==================== */
+      Object.assign(I18N.en, {
+        navReading:'Reading', rdTitle:'Daily reading', rdSub:'Read about the Prophet\'s ﷺ life, character and good manners — a little every day.',
+        rdToday:'Today: {a} / {b} min', rdStreak:'Reading streak: {n} day(s)', rdGoal:'Daily goal (minutes)', rdSess:'Reading session', rdPick:'Book', rdAny:'Any book / no specific book',
+        rdStart:'Start reading', rdPause:'Pause', rdReset:'Reset', rdManual:'Log a session I already did', rdDoneT:'Session complete — well done!', rdPages:'Pages read', rdMins:'Minutes', rdNote:'One lesson I will practice (optional)', rdNotePh:'e.g. Be truthful even when it is hard.', rdSave:'Save session', rdSaved:'Reading saved! +{x} XP',
+        vTitle:'Character of the day', vDone:'I practiced this today', vXp:'+5 XP', books:'My books', addBook:'Add a book', bTitle:'Book title', bAuthor:'Author (optional)', bTotal:'Total pages', bType:'Type', bAdd:'Add', bPage:'Page {a} of {b}', bUpd:'Update page', bDel:'Remove', bNone:'No books yet — add one or pick a suggestion.', sugg:'Suggested books (tap to add)', suggAll:'You have added all suggested books.', addOwn:'Add your own book', refl:'My lessons', reflNone:'Your lessons will appear here after a session.',
+        ty_seerah:'Seerah (life of the Prophet ﷺ)', ty_akhlaq:'Character & manners', ty_hadith:'Hadith', ty_quran:'Quran & Tafseer', ty_other:'Other', remRead:'Reading goal: {a} of {b} minutes done today.', bFin:'Finished! 🎉'
+      });
+      Object.assign(I18N.ur, {
+        navReading:'مطالعہ', rdTitle:'روزانہ مطالعہ', rdSub:'سیرتِ طیبہ ﷺ، کردار اور اخلاق و آداب کی کتابیں — روزانہ تھوڑا تھوڑا۔',
+        rdToday:'آج: {a} / {b} منٹ', rdStreak:'مطالعے کا تسلسل: {n} دن', rdGoal:'روزانہ ہدف (منٹ)', rdSess:'مطالعے کا سیشن', rdPick:'کتاب', rdAny:'کوئی بھی کتاب / مخصوص نہیں',
+        rdStart:'مطالعہ شروع کریں', rdPause:'رکیں', rdReset:'ری سیٹ', rdManual:'جو سیشن کر چکا ہوں وہ درج کریں', rdDoneT:'سیشن مکمل — ماشاءاللہ!', rdPages:'پڑھے گئے صفحات', rdMins:'منٹ', rdNote:'ایک بات جس پر عمل کروں گا (اختیاری)', rdNotePh:'مثلاً: مشکل ہو تب بھی سچ بولوں گا۔', rdSave:'سیشن محفوظ کریں', rdSaved:'مطالعہ محفوظ! +{x} پوائنٹس',
+        vTitle:'آج کا اخلاق', vDone:'آج میں نے اس پر عمل کیا', vXp:'+5 پوائنٹس', books:'میری کتابیں', addBook:'کتاب شامل کریں', bTitle:'کتاب کا نام', bAuthor:'مصنف (اختیاری)', bTotal:'کل صفحات', bType:'قسم', bAdd:'شامل', bPage:'صفحہ {a} از {b}', bUpd:'صفحہ اپڈیٹ', bDel:'ہٹائیں', bNone:'ابھی کوئی کتاب نہیں — شامل کریں یا تجویز چنیں۔', sugg:'تجویز کردہ کتابیں (شامل کرنے کے لیے دبائیں)', suggAll:'آپ نے تمام تجویز کردہ کتابیں شامل کر لی ہیں۔', addOwn:'اپنی کتاب شامل کریں', refl:'میرے اسباق', reflNone:'سیشن کے بعد آپ کے اسباق یہاں نظر آئیں گے۔',
+        ty_seerah:'سیرتِ طیبہ ﷺ', ty_akhlaq:'کردار و اخلاق', ty_hadith:'حدیث', ty_quran:'قرآن و تفسیر', ty_other:'دیگر', remRead:'مطالعے کا ہدف: آج {b} میں سے {a} منٹ مکمل۔', bFin:'مکمل! 🎉'
+      });
+      const VIRTUES = [
+        ['Truthfulness', 'سچائی', 'Say only what is true today, even when it costs you.', 'آج صرف سچ بولیں، چاہے نقصان ہی کیوں نہ ہو۔'],
+        ['Patience', 'صبر', 'When angry, pause and take a deep breath before replying.', 'غصے میں جواب دینے سے پہلے رک کر گہری سانس لیں۔'],
+        ['Kindness to parents', 'والدین سے حسنِ سلوک', 'Serve your parents in one small way without being asked.', 'بغیر کہے والدین کی ایک چھوٹی خدمت کریں۔'],
+        ['Honesty in trust', 'امانت داری', 'Return anything borrowed and keep every promise you made.', 'لی ہوئی چیز لوٹائیں اور ہر وعدہ پورا کریں۔'],
+        ['Humility', 'عاجزی', 'Listen more than you speak; credit others for their help.', 'بولنے سے زیادہ سنیں اور مدد کرنے والوں کو سراہیں۔'],
+        ['Good words', 'اچھی گفتگو', 'Speak well or stay silent; avoid backbiting completely.', 'اچھی بات کہیں یا خاموش رہیں؛ غیبت سے مکمل بچیں۔'],
+        ['Generosity', 'سخاوت', 'Give something small — money, time or a smile — to someone.', 'کسی کو کچھ دیں — رقم، وقت یا مسکراہٹ۔'],
+        ['Forgiveness', 'معافی', 'Forgive one person who wronged you and let go of the grudge.', 'کسی ایک زیادتی کرنے والے کو معاف کر دیں۔'],
+        ['Cleanliness & order', 'پاکیزگی و ترتیب', 'Tidy your room and prepare tomorrow\'s things tonight.', 'اپنا کمرہ سنواریں اور کل کی چیزیں آج رات تیار کریں۔'],
+        ['Respect for elders', 'بڑوں کا احترام', 'Greet elders first and help them with something.', 'بڑوں کو پہلے سلام کریں اور کسی کام میں مدد دیں۔'],
+        ['Mercy to others', 'رحم دلی', 'Be gentle with people and animals; help someone in need.', 'لوگوں اور جانوروں سے نرمی کریں اور کسی ضرورت مند کی مدد کریں۔'],
+        ['Punctuality', 'وقت کی پابندی', 'Reach every commitment on time today.', 'آج ہر کام وقت پر پہنچ کر کریں۔'],
+        ['Gratitude', 'شکر گزاری', 'Thank three people and write three blessings you have.', 'تین لوگوں کا شکریہ ادا کریں اور تین نعمتیں لکھیں۔'],
+        ['Self-control', 'ضبطِ نفس', 'Avoid one wasteful habit today (extra scrolling, junk food).', 'آج ایک فضول عادت سے بچیں (زیادہ اسکرولنگ یا غیر ضروری کھانا)۔']
+      ];
+      const SUGG = [
+        ['Ar-Raheeq Al-Makhtum', 'الرحیق المختوم', 'Safiur Rahman Mubarakpuri', 'seerah'],
+        ['Uswa-e-Rasool-e-Akram ﷺ', 'اسوۂ رسولِ اکرم ﷺ', 'Dr. Abdul Hayy Arifi', 'seerah'],
+        ['Seerat Hamein Kya Sikhati Hai', 'سیرت ہمیں کیا سکھاتی ہے', '', 'seerah'],
+        ['Seerat-e-Mustafa ﷺ', 'سیرتِ مصطفیٰ ﷺ', 'Maulana Muhammad Idris Kandhlawi', 'seerah'],
+        ['Seerat-un-Nabi ﷺ', 'سیرت النبی ﷺ', 'Shibli Nomani & Sulaiman Nadvi', 'seerah'],
+        ['Zia-un-Nabi ﷺ', 'ضیاء النبی ﷺ', 'Pir Muhammad Karam Shah Al-Azhari', 'seerah'],
+        ['Riyad as-Salihin', 'ریاض الصالحین', 'Imam an-Nawawi', 'hadith'],
+        ['Forty Hadith (Arba\'een)', 'چالیس احادیث (اربعین نووی)', 'Imam an-Nawawi', 'hadith'],
+        ['Hikayat-e-Sahaba', 'حکایاتِ صحابہ', 'Maulana Muhammad Zakariyya Kandhlawi', 'akhlaq'],
+        ['Adab-e-Zindagi', 'آدابِ زندگی', 'Maulana Muhammad Yusuf Islahi', 'akhlaq']
+      ];
+      state.books = Array.isArray(state.books) ? state.books : [];
+      state.reads = Array.isArray(state.reads) ? state.reads : [];
+      state.rgoal = state.rgoal || 15;
+      state.virt = state.virt || {};
+      const RD = { mins: 15, run: false, end: 0, left: 15 * 60, iv: 0, pending: null, book: '' };
+      function readMinsToday() { return ((state.log || {})[tk()] || {}).read || 0; }
+      function readStreak() {
+        const d = new Date(); const k = x => x.toISOString().split('T')[0]; const ok = x => ((state.log || {})[k(x)] || {}).read > 0; let n = 0;
+        if (!ok(d)) d.setDate(d.getDate() - 1); while (ok(d)) { n++; d.setDate(d.getDate() - 1); } return n;
+      }
+      function rdTick() {
+        RD.left = Math.max(0, Math.ceil((RD.end - Date.now()) / 1000));
+        const el = document.getElementById('rdClock'); if (el) el.textContent = formatClock(RD.left);
+        const ar = document.getElementById('rdArcBar'); if (ar) ar.style.width = Math.round((1 - RD.left / (RD.mins * 60)) * 100) + '%';
+        if (RD.left <= 0) { clearInterval(RD.iv); RD.run = false; chimeEnd(); notify(t('rdDoneT')); RD.pending = { mins: RD.mins }; renderReading(); }
+      }
+      function rdStart() { if (RD.run) return; if (RD.left <= 0) RD.left = RD.mins * 60; RD.run = true; RD.end = Date.now() + RD.left * 1000; try { bctx = bctx || new (window.AudioContext || window.webkitAudioContext)(); bctx.resume && bctx.resume(); } catch (e) {} RD.iv = setInterval(rdTick, 400); renderReading(); }
+      function rdPause() { if (!RD.run) return; RD.left = Math.max(0, Math.round((RD.end - Date.now()) / 1000)); clearInterval(RD.iv); RD.run = false; renderReading(); }
+      function rdReset() { clearInterval(RD.iv); RD.run = false; RD.left = RD.mins * 60; RD.pending = null; renderReading(); }
+      function renderReading() {
+        const root = document.getElementById('readingRoot'); if (!root) return;
+        const keep = { b: (document.getElementById('rdBook') || {}).value, note: (document.getElementById('rdNote') || {}).value, pg: (document.getElementById('rdPages') || {}).value, mn: (document.getElementById('rdMin2') || {}).value };
+        if (keep.b !== undefined) RD.book = keep.b;
+        const done = readMinsToday(), goal = state.rgoal, pct = Math.min(100, Math.round(done / goal * 100));
+        const vi = Math.floor(Date.now() / 86400000) % VIRTUES.length, V = VIRTUES[vi], ur = state.lang === 'ur';
+        const tn = id => (state.books.find(b => b.id === id) || {}).title;
+        let h = '<div class="card"><div class="section-title"><span>📖 ' + esc(t('rdTitle')) + '</span></div><p class="card-sub" style="margin-bottom:.7rem">' + esc(t('rdSub')) + '</p>';
+        h += '<div class="rd-ring"><div style="flex:1"><div style="font-weight:700">' + esc(t('rdToday').replace('{a}', done).replace('{b}', goal)) + '</div><div class="progress-track" style="margin:.4rem 0"><div class="progress-fill" style="width:' + pct + '%"></div></div><div class="card-sub">🔥 ' + esc(t('rdStreak').replace('{n}', readStreak())) + '</div></div>';
+        h += '<div class="row-btns" style="display:flex;align-items:center;gap:.3rem"><button class="btn btn-sm" data-r="gl" data-v="-5" aria-label="-5">−</button><b class="num">' + goal + '</b><button class="btn btn-sm" data-r="gl" data-v="5" aria-label="+5">+</button></div></div><div class="card-sub" style="margin-top:.3rem">' + esc(t('rdGoal')) + '</div></div>';
+        // session
+        h += '<div class="card"><div class="section-title"><span>⏱️ ' + esc(t('rdSess')) + '</span></div>';
+        h += '<label class="card-sub" for="rdBook">' + esc(t('rdPick')) + '</label><select id="rdBook" class="select" style="width:100%;margin-top:.25rem"><option value="">' + esc(t('rdAny')) + '</option>' + state.books.map(b => '<option value="' + esc(b.id) + '"' + (RD.book === b.id ? ' selected' : '') + '>' + esc(b.title) + '</option>').join('') + '</select>';
+        h += '<div class="rd-big num" id="rdClock" style="margin-top:.6rem">' + formatClock(RD.left) + '</div><div class="progress-track"><div class="progress-fill" id="rdArcBar" style="width:' + Math.round((1 - RD.left / (RD.mins * 60)) * 100) + '%"></div></div>';
+        h += '<div class="rd-chips">' + [10, 15, 20, 30].map(m => '<button type="button" class="rd-chip num' + (RD.mins === m ? ' on' : '') + '" data-r="mins" data-v="' + m + '">' + m + 'm</button>').join('') + '</div>';
+        h += '<div class="rd-row"><button class="btn btn-primary" data-r="' + (RD.run ? 'pause' : 'start') + '">' + esc(t(RD.run ? 'rdPause' : 'rdStart')) + '</button><button class="btn" data-r="reset">' + esc(t('rdReset')) + '</button><button class="btn" data-r="manual">' + esc(t('rdManual')) + '</button></div>';
+        if (RD.pending) {
+          h += '<div class="rd-save"><b>' + esc(t(RD.pending.manual ? 'rdManual' : 'rdDoneT')) + '</b>' + (RD.pending.manual ? '<label class="card-sub" for="rdMin2">' + esc(t('rdMins')) + '</label><input id="rdMin2" class="input num" type="number" min="1" max="300" value="' + (keep.mn || RD.pending.mins || 15) + '">' : '') + '<label class="card-sub" for="rdPages">' + esc(t('rdPages')) + '</label><input id="rdPages" class="input num" type="number" min="0" max="500" value="' + (keep.pg || '') + '"><label class="card-sub" for="rdNote">' + esc(t('rdNote')) + '</label><textarea id="rdNote" class="input" maxlength="200" placeholder="' + esc(t('rdNotePh')) + '">' + esc(keep.note || '') + '</textarea><button class="btn btn-primary" data-r="save">' + esc(t('rdSave')) + '</button></div>';
+        }
+        h += '</div>';
+        // virtue
+        h += '<div class="card"><div class="section-title"><span>🌟 ' + esc(t('vTitle')) + '</span></div><div class="virtue"><h4>' + esc(ur ? V[1] : V[0]) + '</h4><p>' + esc(ur ? V[3] : V[2]) + '</p><button class="btn ' + (state.virt[tk()] ? 'btn-primary' : '') + '" data-r="virt">' + (state.virt[tk()] ? '✓ ' : '') + esc(t('vDone')) + ' <span class="num">(' + esc(t('vXp')) + ')</span></button></div></div>';
+        // books
+        h += '<div class="card"><div class="section-title"><span>📚 ' + esc(t('books')) + '</span></div>';
+        h += state.books.length ? state.books.map(b => { const p = b.total ? Math.min(100, Math.round(b.page / b.total * 100)) : 0; return '<div class="book"><h4>' + esc(b.title) + '</h4><div class="meta">' + esc(t('ty_' + b.type)) + (b.author ? ' • ' + esc(b.author) : '') + '</div><div class="progress-track" style="margin:.4rem 0"><div class="progress-fill" style="width:' + p + '%"></div></div><div class="card-sub num">' + (b.total && b.page >= b.total ? esc(t('bFin')) : esc(t('bPage').replace('{a}', b.page).replace('{b}', b.total || '?'))) + ' (' + p + '%)</div><div class="rd-row" style="justify-content:flex-start;margin-top:.4rem"><input class="input num" style="width:96px" type="number" min="0" id="pg-' + esc(b.id) + '" value="' + b.page + '" aria-label="' + esc(t('bUpd')) + '"><button class="btn btn-sm" data-r="upd" data-v="' + esc(b.id) + '">' + esc(t('bUpd')) + '</button><button class="btn btn-danger" data-r="del" data-v="' + esc(b.id) + '">' + esc(t('bDel')) + '</button></div></div>'; }).join('') : '<p class="card-sub">' + esc(t('bNone')) + '</p>';
+        const have = state.books.map(x => x.title);
+        const avail = SUGG.map((x, i) => [x, i]).filter(o => !have.includes(o[0][0]) && !have.includes(o[0][1]));
+        h += '<div class="card-sub" style="margin:.9rem 0 .3rem"><b>' + esc(t('sugg')) + '</b></div>';
+        h += avail.length ? avail.map(o => '<div class="book" style="display:flex;gap:.6rem;align-items:center"><div style="flex:1;min-width:0"><h4>' + esc(ur ? o[0][1] : o[0][0]) + '</h4><div class="meta">' + esc(t('ty_' + o[0][3])) + (o[0][2] ? ' • ' + esc(o[0][2]) : '') + '</div></div><button type="button" class="btn btn-sm" data-r="sugg" data-v="' + o[1] + '" aria-label="' + esc(t('bAdd')) + '">+ ' + esc(t('bAdd')) + '</button></div>').join('') : '<p class="card-sub">' + esc(t('suggAll')) + '</p>';
+        h += '<button type="button" class="btn" style="width:100%;margin-top:.5rem" data-r="togg">' + (RD.showForm ? '− ' : '+ ') + esc(t('addOwn')) + '</button>';
+        if (RD.showForm) h += '<div style="margin-top:.8rem;display:grid;gap:.5rem"><input id="bkTitle" class="input" maxlength="80" placeholder="' + esc(t('bTitle')) + '" aria-label="' + esc(t('bTitle')) + '"><input id="bkAuthor" class="input" maxlength="60" placeholder="' + esc(t('bAuthor')) + '" aria-label="' + esc(t('bAuthor')) + '"><div style="display:grid;grid-template-columns:1fr 1fr;gap:.5rem"><select id="bkType" class="select" aria-label="' + esc(t('bType')) + '">' + ['seerah', 'akhlaq', 'hadith', 'quran', 'other'].map(k => '<option value="' + k + '">' + esc(t('ty_' + k)) + '</option>').join('') + '</select><input id="bkTotal" class="input num" type="number" min="1" max="5000" placeholder="' + esc(t('bTotal')) + '" aria-label="' + esc(t('bTotal')) + '"></div><button class="btn btn-primary" data-r="addbk">' + esc(t('bAdd')) + '</button></div>';
+        h += '</div>';
+        // reflections
+        const refl = state.reads.filter(r => r.note).slice(-8).reverse();
+        h += '<div class="card"><div class="section-title"><span>📝 ' + esc(t('refl')) + '</span></div>' + (refl.length ? refl.map(r => '<div class="rem"><span class="num" style="font-size:.74rem;color:var(--muted)">' + esc(r.date.slice(5)) + '</span><span>' + esc(r.note) + (tn(r.book) ? ' <span class="card-sub">— ' + esc(tn(r.book)) + '</span>' : '') + '</span></div>').join('') : '<p class="card-sub">' + esc(t('reflNone')) + '</p>') + '</div>';
+        root.innerHTML = h;
+      }
+      document.getElementById('readingRoot').addEventListener('click', e => {
+        const b = e.target.closest('[data-r]'); if (!b) return; const a = b.dataset.r, v = b.dataset.v;
+        if (a === 'mins') { if (!RD.run) { RD.mins = +v; RD.left = RD.mins * 60; } renderReading(); }
+        else if (a === 'start') rdStart(); else if (a === 'pause') rdPause(); else if (a === 'reset') rdReset();
+        else if (a === 'manual') { RD.pending = { manual: true, mins: RD.mins }; renderReading(); }
+        else if (a === 'gl') { state.rgoal = Math.max(5, Math.min(180, state.rgoal + +v)); saveState(); renderReading(); }
+        else if (a === 'virt') { if (!state.virt[tk()]) { state.virt[tk()] = 1; state.xp = (state.xp || 0) + 5; markDay(); confetti(16); buzz(15); } else { state.virt[tk()] = 0; state.xp = Math.max(0, (state.xp || 0) - 5); } saveState(); renderAll(); }
+        else if (a === 'save') {
+          const mins = RD.pending.manual ? Math.max(1, Math.min(300, +document.getElementById('rdMin2').value || 0)) : RD.pending.mins;
+          const pages = Math.max(0, +document.getElementById('rdPages').value || 0), note = document.getElementById('rdNote').value.trim().slice(0, 200), book = document.getElementById('rdBook').value;
+          state.reads.push({ id: 'rd-' + Date.now(), date: tk(), book, mins, pages, note });
+          if (book && pages) { const bk = state.books.find(x => x.id === book); if (bk) bk.page = Math.min(bk.total || 1e9, bk.page + pages); }
+          logDay('read', mins); const xp = mins + 10; state.xp = (state.xp || 0) + xp; markDay();
+          RD.pending = null; RD.left = RD.mins * 60; saveState(); confetti(30); showToast(t('rdSaved').replace('{x}', xp)); renderAll();
+        }
+        else if (a === 'addbk' || a === 'sugg') {
+          let bk;
+          if (a === 'sugg') { const x = SUGG[+v]; bk = { title: state.lang === 'ur' ? x[1] : x[0], author: x[2], type: x[3], total: 0 }; }
+          else { const ti = document.getElementById('bkTitle').value.trim(); if (!ti) { document.getElementById('bkTitle').focus(); return; } bk = { title: ti, author: document.getElementById('bkAuthor').value.trim(), type: document.getElementById('bkType').value, total: +document.getElementById('bkTotal').value || 0 }; }
+          state.books.push(Object.assign({ id: 'bk-' + Date.now(), page: 0 }, bk)); if (a === 'addbk') RD.showForm = false; saveState(); renderReading();
+        }
+        else if (a === 'togg') { RD.showForm = !RD.showForm; renderReading(); }
+        else if (a === 'upd') { const bk = state.books.find(x => x.id === v), inp = document.getElementById('pg-' + v); if (bk && inp) { bk.page = Math.max(0, Math.min(bk.total || 1e9, +inp.value || 0)); saveState(); renderReading(); } }
+        else if (a === 'del') { state.books = state.books.filter(x => x.id !== v); saveState(); renderReading(); }
+      });
+      document.getElementById('readingRoot').addEventListener('change', e => { if (e.target.id === 'rdBook') RD.book = e.target.value; });
+      // tab icon + label, reminder, rendering hooks
+      NAVI.reading = ['📖', 'navReading'];
+      const _renderAll3 = renderAll;
+      renderAll = function () { _renderAll3(); if (!RD.run && !RD.pending) renderReading(); else if (!RD.run) renderReading(); };
+      const _rem2 = renderRem;
+      renderRem = function () {
+        _rem2(); const box = document.getElementById('hubRemList'); if (!box) return;
+        if (readMinsToday() < state.rgoal && new Date().getHours() >= 16) { const ok = box.querySelector('.rem span:first-child'); if (ok && ok.textContent === '✅') box.innerHTML = ''; box.insertAdjacentHTML('beforeend', '<div class="rem"><span>📖</span><span>' + esc(t('remRead').replace('{a}', readMinsToday()).replace('{b}', state.rgoal)) + '</span></div>'); }
+      };
+      document.addEventListener('visibilitychange', () => { if (!document.hidden && RD.run) rdTick(); });
+
+      /* ==================== DAILY ESSENTIALS (always-on faith core + life balance) ==================== */
+      Object.assign(I18N.en, {
+        goalsDutyHead:'Goals & father duty', navReading:'Reading',
+        essTitle:'Daily essentials', essSub:'{a} of {b} done today', essCore:'Faith essentials — always included', essLife:'Life balance',
+        e_salah:'Five daily prayers', e_quran:'Quran recitation', e_deen:'Learn something of Deen (duas, adhkar, a hadith)', e_sunnah:'Adopt one Sunnah today', e_seerah:'Study Seerah / character (reading session)',
+        e_study:'Studies — education time', e_health:'Health — sports or exercise', e_home:'Help with home chores', e_future:'A practical step for my future (skill, project)', e_duty:'Help father (business / farm)',
+        e_auto:'Done automatically ✓', e_salahsub:'{n} of 5 prayers', e_seerahsub:'Tap to open Reading', sunnahPh:'Which Sunnah did you adopt? (optional)', sunnahIdea:'Idea: {s}',
+        essAll:'All daily essentials complete — Alhamdulillah! 🎉', essDone:'+5 XP', essSet:'Daily essentials', essSetSub:'The five faith essentials are always on. Choose which life-balance items to show.', essOpt:'Show on Home', lockedOn:'Always on',
+        essRem:'{n} daily essential(s) still open — next: {x}.', openDuty:'Log duty in Settings'
+      });
+      Object.assign(I18N.ur, {
+        goalsDutyHead:'اہداف اور والد کی ڈیوٹی', navReading:'مطالعہ',
+        essTitle:'روزانہ کے لازمی کام', essSub:'آج {b} میں سے {a} مکمل', essCore:'ایمان و عمل — ہمیشہ شامل', essLife:'زندگی میں توازن',
+        e_salah:'پانچ وقت کی نماز', e_quran:'تلاوتِ قرآن', e_deen:'دین کی کوئی بات سیکھیں (دعائیں، اذکار، حدیث)', e_sunnah:'آج ایک سنت اپنائیں', e_seerah:'سیرت و کردار کا مطالعہ (مطالعہ سیشن)',
+        e_study:'تعلیم کا وقت', e_health:'صحت — کھیل یا ورزش', e_home:'گھر کے کاموں میں مدد', e_future:'مستقبل کے لیے عملی قدم (ہنر، پراجیکٹ)', e_duty:'والد کی مدد (کاروبار / کھیت)',
+        e_auto:'خود بخود مکمل ✓', e_salahsub:'{n} میں سے 5 نمازیں', e_seerahsub:'مطالعہ کھولنے کے لیے دبائیں', sunnahPh:'کون سی سنت اپنائی؟ (اختیاری)', sunnahIdea:'تجویز: {s}',
+        essAll:'آج کے تمام لازمی کام مکمل — الحمدللہ! 🎉', essDone:'+5 پوائنٹس', essSet:'روزانہ کے لازمی کام', essSetSub:'پانچ ایمانی کام ہمیشہ شامل رہتے ہیں۔ زندگی کے توازن والے کام آپ چن سکتے ہیں۔', essOpt:'ہوم پر دکھائیں', lockedOn:'ہمیشہ شامل',
+        essRem:'{n} لازمی کام ابھی باقی ہیں — اگلا: {x}۔', openDuty:'ترتیبات میں ڈیوٹی درج کریں'
+      });
+      Object.assign(I18N.en, { e_salahsub:'{n}/5 prayers' });
+      Object.assign(I18N.ur, { e_salahsub:'{n}/5 نمازیں' });
+      const SUNNAH = [
+        ['Greet everyone with salam first', 'ہر ایک کو پہلے سلام کریں'], ['Use the miswak / brush teeth before prayer', 'نماز سے پہلے مسواک یا برش کریں'],
+        ['Say Bismillah and eat with the right hand', 'بسم اللہ پڑھ کر دائیں ہاتھ سے کھائیں'], ['Smile warmly at someone', 'کسی کو مسکرا کر ملیں'],
+        ['Read the morning and evening adhkar', 'صبح و شام کے اذکار پڑھیں'], ['Pray two extra rakats of sunnah', 'دو رکعت سنت یا نفل پڑھیں'],
+        ['Enter home with salam', 'گھر میں سلام کر کے داخل ہوں'], ['Remove something harmful from the path', 'راستے سے کوئی تکلیف دہ چیز ہٹائیں'],
+        ['Sleep on the right side after the bedtime dua', 'سونے کی دعا پڑھ کر دائیں کروٹ لیٹیں'], ['Keep your voice gentle and words kind', 'نرم لہجے اور اچھے الفاظ رکھیں'],
+        ['Visit or call a relative or a sick person', 'کسی رشتہ دار یا بیمار کی خیریت پوچھیں'], ['Fast on Monday or Thursday (if able)', 'پیر یا جمعرات کا روزہ (اگر ممکن ہو)'],
+        ['Help family with a household task', 'گھر کے کسی کام میں مدد کریں'], ['Say Alhamdulillah after meals and good news', 'کھانے کے بعد اور خوشی پر الحمدللہ کہیں']
+      ];
+      const ESS = [
+        { id: 'salah', ic: '🕌', core: 1 }, { id: 'quran', ic: '📗', core: 1 }, { id: 'deen', ic: '🤲', core: 1 }, { id: 'sunnah', ic: '🌙', core: 1 }, { id: 'seerah', ic: '📖', core: 1 },
+        { id: 'study', ic: '🎓', cat: 'education' }, { id: 'health', ic: '⚽', cat: 'health' }, { id: 'home', ic: '🏠', cat: 'home' }, { id: 'future', ic: '🚀', cat: 'work' }, { id: 'duty', ic: '🌾', cat: 'father_duty', dyn: 1 }
+      ];
+      state.ess = state.ess || {}; state.essOff = state.essOff || {}; state.essAw = state.essAw || {}; state.essLog = state.essLog || {}; state.sunnah = state.sunnah || {};
+      function essActive() {
+        const wd = wkdayName(new Date());
+        return ESS.filter(x => x.core || (x.dyn ? (state.fatherDutyDays || []).includes(wd) && !state.essOff.duty : !state.essOff[x.id]));
+      }
+      function essState(x) {
+        const k = tk(), man = (state.ess[k] || {})[x.id], L = (state.log || {})[k] || {};
+        if (x.id === 'salah') { const n = ((state.prayers || {})[k] || []).filter(Boolean).length; return { done: n === 5, sub: t('e_salahsub').replace('{n}', n), auto: 1 }; }
+        if (x.id === 'seerah') return { done: !!man || (L.read || 0) > 0, sub: (L.read ? L.read + ' min' : t('e_seerahsub')), auto: (L.read || 0) > 0 };
+        if (x.id === 'duty') return { done: !!man || (state.fatherDutyLogs || []).some(l => (l.date || '').slice(0, 10) === k), sub: '', auto: (state.fatherDutyLogs || []).some(l => (l.date || '').slice(0, 10) === k) };
+        if (x.cat) { const a = (L.items || []).some(i => i.c === x.cat); return { done: !!man || a, sub: a ? t('e_auto') : '', auto: a }; }
+        return { done: !!man, sub: '' , auto: false };
+      }
+      function renderEss() {
+        const card = document.getElementById('essCard'); if (!card) return;
+        const act = essActive(), k = tk(), ur = state.lang === 'ur';
+        const sts = act.map(x => [x, essState(x)]); const dn = sts.filter(o => o[1].done).length;
+        state.essAw[k] = state.essAw[k] || {};
+        let gained = 0;
+        sts.forEach(o => { if (o[1].done && !state.essAw[k][o[0].id]) { state.essAw[k][o[0].id] = 1; gained += 5; } });
+        if (dn === act.length && !state.essAw[k]._all) { state.essAw[k]._all = 1; gained += 20; setTimeout(() => { showToast(t('essAll')); confetti(60); }, 100); }
+        if (gained) { state.xp = (state.xp || 0) + gained; markDay(); }
+        state.essLog[k] = dn; if (gained) saveState();
+        const row = o => { const x = o[0], st = o[1];
+          let h = '<button type="button" class="er' + (st.done ? ' on' : '') + '" data-e="' + (x.id === 'salah' ? 'salahgo' : x.id === 'seerah' && !st.done ? 'seerahgo' : 'tg') + '" data-v="' + x.id + '"><span class="eb">✓</span><span class="ei">' + x.ic + '</span><span class="et">' + esc(t('e_' + x.id)) + (st.sub ? '<span class="es num">' + esc(st.sub) + '</span>' : '') + '</span>' + (x.core ? '<span class="lock" title="' + esc(t('lockedOn')) + '">🔒</span>' : '') + '</button>';
+          if (x.id === 'sunnah') { const idea = SUNNAH[Math.floor(Date.now() / 86400000) % SUNNAH.length]; h += '<div class="sunnah-box"><input id="sunnahTxt" class="input" maxlength="90" placeholder="' + esc(t('sunnahPh')) + '" aria-label="' + esc(t('sunnahPh')) + '" value="' + esc(state.sunnah[k] || '') + '"><button type="button" class="card-sub" style="background:none;border:0;text-align:start;cursor:pointer;font:inherit;color:var(--muted)" data-e="idea">💡 ' + esc(t('sunnahIdea').replace('{s}', ur ? idea[1] : idea[0])) + '</button></div>'; }
+          return h; };
+        const core = sts.filter(o => o[0].core), life = sts.filter(o => !o[0].core);
+        card.innerHTML = '<div class="section-title"><span>✅ ' + esc(t('essTitle')) + '</span><span class="rank-pill num">' + dn + ' / ' + act.length + '</span></div><div class="progress-track"><div class="progress-fill" style="width:' + Math.round(dn / act.length * 100) + '%"></div></div><div class="ess-grp">' + esc(t('essCore')) + '</div>' + core.map(row).join('') + '<div class="ess-grp">' + esc(t('essLife')) + '</div>' + life.map(row).join('') + (act.some(x => x.id === 'duty') ? '<button type="button" class="btn" style="width:100%;margin-top:.3rem" data-e="dutygo">🌾 ' + esc(t('openDuty')) + '</button>' : '');
+      }
+      (function () {
+        const card = document.createElement('div'); card.className = 'card'; card.id = 'essCard'; card.style.marginTop = '1rem';
+        const hero = document.getElementById('hubHero'); hero.after(card);
+        card.addEventListener('click', e => {
+          const b = e.target.closest('[data-e]'); if (!b) return; const a = b.dataset.e, v = b.dataset.v, k = tk();
+          if (a === 'tg') { const x = ESS.find(q => q.id === v); const st = essState(x); if (st.auto && st.done && !(state.ess[k] || {})[v]) { showToast(t('e_auto')); return; } state.ess[k] = state.ess[k] || {}; state.ess[k][v] = state.ess[k][v] ? 0 : 1; buzz(10); saveState(); renderAll(); }
+          else if (a === 'salahgo') { const r = document.getElementById('salahRow'); r && r.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+          else if (a === 'seerahgo') document.querySelector('[data-tab="reading"]').click();
+          else if (a === 'dutygo') { document.querySelector('[data-tab="settings"]').click(); setTimeout(() => { const f = document.getElementById('fatherLogForm'); f && f.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 120); }
+          else if (a === 'idea') { const idea = SUNNAH[Math.floor(Date.now() / 86400000) % SUNNAH.length], i = document.getElementById('sunnahTxt'); i.value = state.lang === 'ur' ? idea[1] : idea[0]; state.sunnah[k] = i.value; saveState(); }
+        });
+        card.addEventListener('input', e => { if (e.target.id === 'sunnahTxt') { state.sunnah[tk()] = e.target.value; saveState(); } });
+        // settings card for optional essentials
+        const sc = document.createElement('div'); sc.className = 'card'; sc.id = 'essSetCard';
+        document.getElementById('semesterSelect').closest('.card').after(sc);
+        sc.addEventListener('click', e => { const b = e.target.closest('[data-eo]'); if (!b) return; const id = b.dataset.eo; state.essOff[id] = state.essOff[id] ? 0 : 1; saveState(); renderAll(); });
+      })();
+      function renderEssSet() {
+        const sc = document.getElementById('essSetCard'); if (!sc) return;
+        sc.innerHTML = '<div class="section-title"><span>✅ ' + esc(t('essSet')) + '</span></div><p class="card-sub">' + esc(t('essSetSub')) + '</p>' +
+          ESS.filter(x => x.core).map(x => '<div class="eset"><span>' + x.ic + ' ' + esc(t('e_' + x.id)) + '</span><span class="card-sub">🔒 ' + esc(t('lockedOn')) + '</span></div>').join('') +
+          ESS.filter(x => !x.core).map(x => '<div class="eset"><span>' + x.ic + ' ' + esc(t('e_' + x.id)) + '</span><button type="button" class="sw-btn" data-eo="' + x.id + '" role="switch" aria-checked="' + (!state.essOff[x.id]) + '" aria-label="' + esc(t('essOpt')) + '" style="min-width:56px;min-height:40px;border-radius:99px;border:1.5px solid var(--border);background:' + (state.essOff[x.id] ? 'var(--surface-alt)' : 'var(--primary)') + ';color:' + (state.essOff[x.id] ? 'var(--text)' : '#fff') + ';font:inherit;font-weight:700;cursor:pointer">' + (state.essOff[x.id] ? '○' : '✓') + '</button></div>').join('');
+      }
+      // hero ring = essentials; reminders; insights chart
+      const _hub3 = renderHub;
+      renderHub = function () {
+        _hub3();
+        const act = essActive(), dn = act.filter(x => essState(x).done).length, pct = Math.round(dn / act.length * 100);
+        document.getElementById('hubPct').textContent = pct + '%'; document.getElementById('hubArc').style.strokeDashoffset = 263.89 * (1 - pct / 100);
+        const hs = document.getElementById('hubSum'); hs.textContent = t('essSub').replace('{a}', dn).replace('{b}', act.length) + ' · ' + hs.textContent;
+      };
+      const _rem3 = renderRem;
+      renderRem = function () {
+        _rem3(); const box = document.getElementById('hubRemList'); if (!box) return;
+        const open = essActive().filter(x => !essState(x).done);
+        if (open.length && new Date().getHours() >= 17) { const ok = box.querySelector('.rem span:first-child'); if (ok && ok.textContent === '✅') box.innerHTML = ''; box.insertAdjacentHTML('afterbegin', '<div class="rem"><span>✅</span><span>' + esc(t('essRem').replace('{n}', open.length).replace('{x}', t('e_' + open[0].id))) + '</span></div>'); }
+      };
+      function renderEssWeek() {
+        let box = document.getElementById('essWeek');
+        if (!box) { const w = document.getElementById('weekChart'); if (!w) return; const c = document.createElement('div'); c.className = 'card'; c.style.marginTop = '1rem'; c.innerHTML = '<div class="section-title"><span data-i18n="essWeekT">Daily essentials — last 7 days</span></div><div class="wkc" id="essWeek"></div>'; w.closest('.card').after(c); box = document.getElementById('essWeek'); }
+        const rows = [], total = ESS.filter(x => x.core).length + ESS.filter(x => !x.core && !x.dyn && !state.essOff[x.id]).length;
+        for (let i = 6; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); const k = d.toISOString().split('T')[0]; rows.push([d, (state.essLog || {})[k] || 0, i === 0]); }
+        box.innerHTML = rows.map(r => '<div class="' + (r[2] ? 'td' : '') + '"><span class="num">' + r[1] + '</span><i style="height:' + Math.max(4, Math.min(1, r[1] / total) * 90) + 'px"></i>' + esc(r[0].toLocaleDateString(state.lang === 'ur' ? 'ur-PK' : 'en-US', { weekday: 'short' })) + '</div>').join('');
+      }
+      Object.assign(I18N.en, { essWeekT: 'Daily essentials — last 7 days' }); Object.assign(I18N.ur, { essWeekT: 'روزانہ کے لازمی کام — پچھلے 7 دن' });
+      const _renderAll4 = renderAll;
+      renderAll = function () { _renderAll4(); renderEss(); renderEssSet(); renderEssWeek(); document.querySelectorAll('#goalsHead').forEach(e => e.textContent = t('goalsDutyHead')); };
+      if (/^(BS Semester \d|MS \/ MPhil Research)$/.test(state.semester || '')) { state.semester = ''; saveState(); }
+      rollover();
+      setInterval(() => { rollover(); renderAll(); }, 10 * 60 * 1000);
+      if (!state.welcomed && !state.u) setTimeout(welcome, 100);
+
+      // Boot Application
+      renderAll();
+    })();
+  </script>
+
+</body></html>
